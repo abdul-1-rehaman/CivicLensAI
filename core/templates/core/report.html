@@ -1,0 +1,351 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Issue | CivicLens AI</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+                🚀 CivicLens AI
+            </a>
+
+            <a href="/" class="btn btn-outline-light">
+                Home
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Report Section -->
+    <section class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="report-card">
+
+                    <h1 class="fw-bold text-center mb-2">
+                        Report a Civic Issue
+                    </h1>
+
+                    <p class="text-center text-muted mb-4">
+                        Help make your city smarter by reporting civic problems.
+                    </p>
+
+
+                    <!-- Image Upload -->
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            📸 Upload Image
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            class="form-control"
+                            accept="image/*"
+                        >
+
+                        <small class="text-muted">
+                            Upload a clear image of the civic issue.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            📝 Description
+                        </label>
+
+                        <textarea
+                            name="description" 
+                            class="form-control"
+                            rows="4"
+                            placeholder="Describe the problem..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Location -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            📍 Location
+                        </label>
+
+                        <div class="location-box">
+
+                            <div id="map"></div>
+
+                            <div class="text-center mt-3">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    onclick="getLocation()"
+                                >
+                                    📍 Use My Location
+                                </button>
+
+                            </div>
+
+                            <input type="hidden" name="latitude" id="latitude">
+
+                            <input type="hidden" name="longitude" id="longitude">
+
+                        </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <div class="text-center">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-lg px-5 mme-3"
+                        >
+                             Submit Complaint
+                        </button>
+
+                        <a
+                            href="/"
+                            class="btn btn-outline-light btn-lg px-5"
+                        >
+                            ✕ Cancel Complaint
+                        </a>
+
+
+                    </div>
+
+                </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ <!-- Google Maps -->
+<script>
+let map;
+let marker = null;
+let AdvancedMarkerElement;
+
+async function initMap() {
+
+    const { Map } = await google.maps.importLibrary("maps");
+
+    const markerLibrary =
+        await google.maps.importLibrary("marker");
+
+    AdvancedMarkerElement =
+        markerLibrary.AdvancedMarkerElement;
+
+    // Create Google Map
+    map = new Map(document.getElementById("map"), {
+        center: {
+            lat: 20.5937,
+            lng: 78.9629
+        },
+        zoom: 5,
+        mapId: "DEMO_MAP_ID"
+    });
+}
+
+
+function getLocation() {
+
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude =
+                position.coords.latitude;
+
+            const longitude =
+                position.coords.longitude;
+
+            const accuracy =
+                position.coords.accuracy;
+
+            console.log("Latitude:", latitude);
+            console.log("Longitude:", longitude);
+            console.log("Accuracy:", accuracy, "meters");
+
+
+            // Store coordinates
+            document.getElementById("latitude").value =
+                latitude;
+
+            document.getElementById("longitude").value =
+                longitude;
+
+
+            // Move Google Map to user's location
+            map.setCenter({
+                lat: latitude,
+                lng: longitude
+            });
+
+            map.setZoom(17);
+
+
+            // Remove previous marker
+            if (marker) {
+                marker.map = null;
+            }
+
+
+            // Create new Google Maps marker
+            marker = new AdvancedMarkerElement({
+                map: map,
+
+                position: {
+                    lat: latitude,
+                    lng: longitude
+                },
+
+                title: "Your Location",
+
+                gmpDraggable: true
+            });
+
+
+            // Update coordinates when marker is dragged
+            marker.addListener("dragend", function() {
+
+                const position =
+                    marker.position;
+
+                const newLatitude =
+                    typeof position.lat === "function"
+                        ? position.lat()
+                        : position.lat;
+
+                const newLongitude =
+                    typeof position.lng === "function"
+                        ? position.lng()
+                        : position.lng;
+
+
+                document.getElementById("latitude").value =
+                    newLatitude;
+
+                document.getElementById("longitude").value =
+                    newLongitude;
+
+
+                console.log(
+                    "New Latitude:",
+                    newLatitude
+                );
+
+                console.log(
+                    "New Longitude:",
+                    newLongitude
+                );
+            });
+
+
+            console.log(
+                "Location successfully detected!"
+            );
+        },
+
+
+        function(error) {
+
+            console.log(
+                "Geolocation error:",
+                error
+            );
+
+
+            if (error.code === 1) {
+
+                alert(
+                    "Location permission was denied. Please allow location access."
+                );
+
+            }
+
+            else if (error.code === 2) {
+
+                alert(
+                    "Your location could not be determined."
+                );
+
+            }
+
+            else if (error.code === 3) {
+
+                alert(
+                    "Location request timed out. Please try again."
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "Unable to get your location."
+                );
+            }
+        },
+
+
+        {
+            enableHighAccuracy: true,
+            timeout: 30000,
+            maximumAge: 0
+        }
+    );
+}
+</script>
+
+
+<!-- Google Maps API -->
+<script
+    async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEYv&loading=async&callback=initMap">
+</script>
+
+</body>
+</html>

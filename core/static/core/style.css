@@ -1,0 +1,2578 @@
+/* =========================================================
+   CIVICLENS AI
+   COMPLETE STYLE SHEET
+   ========================================================= */
+
+
+/* =========================================================
+   GOOGLE FONT
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+/* =========================================================
+   GENERAL WEBSITE
+   ========================================================= */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #0F172A,
+        #111827,
+        #1E293B
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   OLD / BOOTSTRAP NAVBAR SUPPORT
+   ========================================================= */
+
+.navbar {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(12px);
+}
+
+
+/* =========================================================
+   GENERAL TEXT
+   ========================================================= */
+
+h1 {
+    color: white;
+}
+
+p {
+    color: #CBD5E1;
+}
+
+
+/* =========================================================
+   BOOTSTRAP PRIMARY BUTTON
+   ========================================================= */
+
+.btn-primary {
+    background: #2563EB;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+}
+
+
+/* =========================================================
+   REPORT PAGE
+   ========================================================= */
+
+.report-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   LOCATION BOX
+   ========================================================= */
+
+.location-box {
+    width: 100%;
+    position: relative;
+
+    border: 2px dashed #2563EB;
+    border-radius: 15px;
+
+    background: #F8FAFC;
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   REPORT FORM
+   ========================================================= */
+
+.report-card .form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.report-card .form-control:focus {
+    border-color: #2563EB;
+
+    box-shadow:
+        0 0 0 0.2rem
+        rgba(37, 99, 235, 0.15);
+}
+
+
+/* =========================================================
+   MAP
+   ========================================================= */
+
+#map {
+    height: 250px;
+    width: 100%;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   LOCATION BUTTON AREA
+   ========================================================= */
+
+.location-box .text-center {
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   CIVICLENS AI
+   GLASSMORPHISM HOMEPAGE
+   ========================================================= */
+
+.home-page {
+    background: #020617;
+
+    color: white;
+
+    font-family: 'Inter', sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+.home-page p {
+    color: #B8C4D8;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.glass-navbar {
+    position: fixed;
+
+    top: 20px;
+    left: 3%;
+    right: 3%;
+
+    z-index: 1000;
+
+    background:
+        rgba(10, 18, 35, 0.55);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.16);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+
+.navbar-inner {
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+    color: white;
+}
+
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #06B6D4,
+            #2563EB,
+            #7C3AED
+        );
+
+    box-shadow:
+        0 0 30px rgba(37, 99, 235, 0.45);
+
+    font-size: 21px;
+}
+
+
+.brand-name {
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+.brand-name span {
+    background:
+        linear-gradient(
+            90deg,
+            #38BDF8,
+            #8B5CF6
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.brand small {
+    display: block;
+
+    color: #94A3B8;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+/* Navigation */
+.desktop-nav {
+    display: flex;
+    gap: 32px;
+    position: relative;
+}
+
+.desktop-nav a {
+    position: relative;
+    color: #CBD5E1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+/* Remove the old underline */
+.desktop-nav a.active::after {
+    display: none;
+}
+
+/* Sliding underline */
+.desktop-nav::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 38px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #38BDF8,
+        #8B5CF6
+    );
+
+    border-radius: 10px;
+
+    transition:
+        left 0.35s ease,
+        width 0.35s ease;
+
+    box-shadow:
+        0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+/* Home */
+
+
+/* Move underline based on hovered link */
+.desktop-nav:has(a:nth-child(1):hover)::after {
+    left: 0;
+    width: 38px;
+}
+
+.desktop-nav:has(a:nth-child(2):hover)::after {
+    left: 70px;
+    width: 60px;
+}
+
+.desktop-nav:has(a:nth-child(3):hover)::after {
+    left: 163px;
+    width: 88px;
+}
+
+.desktop-nav:has(a:nth-child(4):hover)::after {
+    left: 283px;
+    width: 40px;
+}
+
+/* Keep underline under Home when nothing is hovered */
+.desktop-nav:not(:has(a:hover))::after {
+    left: 0;
+    width: 38px;
+}
+
+.desktop-nav a:hover {
+    color: white;
+}
+
+
+/* =========================================================
+   NAV BUTTONS
+   ========================================================= */
+
+.nav-buttons {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.login-btn,
+.register-btn {
+    text-decoration: none;
+
+    padding: 10px 22px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+
+.login-btn {
+    color: white;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.3);
+}
+
+
+.register-btn {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563EB,
+            #7C3AED
+        );
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 720px;
+
+    padding-top: 130px;
+
+    padding-bottom: 100px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #020617 0%,
+            rgba(2, 6, 23, 0.94) 35%,
+            rgba(2, 6, 23, 0.55) 70%,
+            #020617 100%
+        );
+}
+
+
+/* =========================================================
+   HERO BACKGROUND
+   ========================================================= */
+
+.hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(2, 6, 23, 0.95),
+            rgba(2, 6, 23, 0.55),
+            rgba(2, 6, 23, 0.8)
+        ),
+
+        url(
+            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1800&auto=format&fit=crop"
+        );
+
+    background-size: cover;
+
+    background-position: center;
+
+    opacity: 0.45;
+
+    filter: saturate(1.3);
+}
+
+
+.hero-container {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   HERO GLOW
+   ========================================================= */
+
+.hero-glow {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    pointer-events: none;
+}
+
+
+.glow-one {
+    width: 400px;
+
+    height: 400px;
+
+    background:
+        rgba(37, 99, 235, 0.22);
+
+    right: 5%;
+
+    top: 25%;
+}
+
+
+.glow-two {
+    width: 300px;
+
+    height: 300px;
+
+    background:
+        rgba(124, 58, 237, 0.18);
+
+    right: 30%;
+
+    bottom: 0;
+}
+
+
+/* =========================================================
+   AI BADGE
+   ========================================================= */
+
+.ai-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(14, 165, 233, 0.08);
+
+    border:
+        1px solid rgba(56, 189, 248, 0.35);
+
+    color: #38BDF8;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* =========================================================
+   HERO HEADING
+   ========================================================= */
+
+.hero-heading {
+    margin-top: 25px;
+
+    font-size:
+        clamp(3.5rem, 6vw, 5.5rem);
+
+    line-height: 0.98;
+
+    font-weight: 800;
+
+    letter-spacing: -3px;
+
+    color: white;
+}
+
+
+.hero-heading span {
+    background:
+        linear-gradient(
+            90deg,
+            #22D3EE,
+            #2563EB,
+            #8B5CF6
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.hero-text {
+    max-width: 570px;
+
+    margin-top: 28px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #CBD5E1 !important;
+}
+
+
+/* =========================================================
+   HERO ACTIONS
+   ========================================================= */
+
+.hero-actions {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.primary-glass-btn,
+.secondary-glass-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 24px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+
+.primary-glass-btn {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0EA5E9,
+            #2563EB,
+            #7C3AED
+        );
+
+    box-shadow:
+        0 12px 35px
+        rgba(37, 99, 235, 0.35);
+}
+
+
+.primary-glass-btn:hover {
+    transform: translateY(-3px);
+
+    color: white;
+
+    box-shadow:
+        0 18px 45px
+        rgba(37, 99, 235, 0.5);
+}
+
+
+.secondary-glass-btn {
+    color: white;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(12px);
+}
+
+
+.secondary-glass-btn:hover {
+    color: white;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   HERO TRUST
+   ========================================================= */
+
+.hero-trust {
+    display: flex;
+
+    gap: 22px;
+
+    margin-top: 30px;
+
+    flex-wrap: wrap;
+}
+
+
+.hero-trust span {
+    color: #94A3B8;
+
+    font-size: 12px;
+}
+
+
+.hero-trust i {
+    color: #38BDF8;
+
+    margin-right: 5px;
+}
+
+
+/* =========================================================
+   HERO MAP VISUAL
+   ========================================================= */
+
+.hero-map-visual {
+    height: 480px;
+
+    position: relative;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    background:
+        rgba(8, 18, 40, 0.65);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   CITY IMAGE
+   ========================================================= */
+
+.city-image {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(5, 15, 40, 0.3),
+            rgba(5, 15, 40, 0.75)
+        ),
+
+        url(
+            "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1200&auto=format&fit=crop"
+        );
+
+    background-size: cover;
+
+    background-position: center;
+
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   MAP GRID
+   ========================================================= */
+
+.map-grid {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(56, 189, 248, 0.12) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(56, 189, 248, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    transform:
+        perspective(500px)
+        rotateX(45deg)
+        scale(1.5);
+
+    transform-origin:
+        center bottom;
+
+    opacity: 0.4;
+}
+
+
+/* =========================================================
+   MAIN LOCATION
+   ========================================================= */
+
+.main-location {
+    position: absolute;
+
+    left: 52%;
+
+    top: 54%;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+
+.location-ring {
+    width: 100px;
+
+    height: 100px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(56, 189, 248, 0.5);
+
+    box-shadow:
+        0 0 40px
+        rgba(56, 189, 248, 0.4);
+
+    animation:
+        pulse-ring 2s infinite;
+}
+
+
+.location-pin {
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 62px;
+
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 27px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #06B6D4,
+            #2563EB
+        );
+
+    box-shadow:
+        0 0 45px
+        rgba(37, 99, 235, 0.8);
+}
+
+
+/* =========================================================
+   LOCATION PULSE
+   ========================================================= */
+
+@keyframes pulse-ring {
+
+    0% {
+        transform: scale(0.8);
+
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+
+        opacity: 0.25;
+    }
+
+    100% {
+        transform: scale(0.8);
+
+        opacity: 0.8;
+    }
+
+}
+
+
+/* =========================================================
+   FLOATING INFORMATION CARDS
+   ========================================================= */
+
+.floating-info {
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    min-width: 190px;
+
+    background:
+        rgba(10, 20, 42, 0.68);
+
+    backdrop-filter: blur(18px);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.18);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0, 0, 0, 0.35);
+}
+
+
+.floating-info strong {
+    display: block;
+
+    color: white;
+
+    font-size: 12px;
+}
+
+
+.floating-info small {
+    display: block;
+
+    color: #94A3B8;
+
+    font-size: 9px;
+
+    margin-top: 3px;
+}
+
+
+.location-info {
+    top: 45px;
+
+    right: 35px;
+}
+
+
+.ai-info {
+    right: 20px;
+
+    top: 200px;
+}
+
+
+.routing-info {
+    bottom: 40px;
+
+    right: 90px;
+}
+
+
+/* =========================================================
+   ICON SYSTEM
+   ========================================================= */
+
+.info-icon,
+.stat-icon,
+.feature-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+
+.info-icon {
+    width: 38px;
+
+    height: 38px;
+}
+
+
+.blue-icon {
+    color: #38BDF8;
+
+    background:
+        rgba(14, 165, 233, 0.15);
+}
+
+
+.green-icon {
+    color: #2DD4BF;
+
+    background:
+        rgba(20, 184, 166, 0.15);
+}
+
+
+.purple-icon {
+    color: #A78BFA;
+
+    background:
+        rgba(139, 92, 246, 0.16);
+}
+
+
+.orange-icon {
+    color: #FB923C;
+
+    background:
+        rgba(249, 115, 22, 0.16);
+}
+
+
+.pink-icon {
+    color: #F472B6;
+
+    background:
+        rgba(236, 72, 153, 0.16);
+}
+
+
+.cyan-icon {
+    color: #22D3EE;
+
+    background:
+        rgba(6, 182, 212, 0.16);
+}
+
+
+/* =========================================================
+   ISSUE TAG
+   ========================================================= */
+
+.issue-tag {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    padding: 3px 9px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563EB,
+            #7C3AED
+        );
+
+    color: white;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.stats-wrapper {
+    position: relative;
+
+    margin-top: -45px;
+
+    z-index: 10;
+}
+
+
+.glass-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    padding: 15px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(10, 22, 45, 0.72);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.4);
+}
+
+
+.stat-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px 25px;
+
+    border-right:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+
+.stat-box:last-child {
+    border-right: none;
+}
+
+
+.stat-icon {
+    width: 48px;
+
+    height: 48px;
+
+    font-size: 20px;
+}
+
+
+.stat-box h2 {
+    margin: 0;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    color: white;
+}
+
+
+.stat-box p {
+    margin: 2px 0 0;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   GENERAL GLASS SECTIONS
+   ========================================================= */
+
+.glass-section {
+    padding: 120px 0;
+
+    background:
+        #020617;
+}
+
+
+.section-title {
+    max-width: 750px;
+
+    margin:
+        0 auto 50px;
+}
+
+
+.section-title > span {
+    color: #38BDF8;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.section-title h2 {
+    margin-top: 15px;
+
+    color: white;
+
+    font-size:
+        clamp(2rem, 4vw, 3.2rem);
+
+    font-weight: 700;
+}
+
+
+.section-title strong {
+    background:
+        linear-gradient(
+            90deg,
+            #38BDF8,
+            #8B5CF6
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+   ========================================================= */
+
+.feature-glass {
+    height: 100%;
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(15, 28, 52, 0.55);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.09);
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.35s;
+}
+
+
+.feature-glass:hover {
+    transform:
+        translateY(-7px);
+
+    border-color:
+        rgba(56, 189, 248, 0.35);
+
+    background:
+        rgba(20, 38, 70, 0.7);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.3);
+}
+
+
+.feature-icon {
+    width: 50px;
+
+    height: 50px;
+
+    font-size: 21px;
+
+    margin-bottom: 20px;
+}
+
+
+.feature-glass h4 {
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+.feature-glass p {
+    margin-top: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   WORKFLOW
+   ========================================================= */
+
+.workflow-section {
+    background:
+        linear-gradient(
+            180deg,
+            #020617,
+            #071127
+        );
+}
+
+
+.workflow-container {
+    display: flex;
+
+    align-items: stretch;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+
+.workflow-card {
+    width: 190px;
+
+    padding: 25px 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(15, 28, 52, 0.6);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(15px);
+
+    text-align: center;
+}
+
+
+.workflow-card > i {
+    display: block;
+
+    margin: 15px 0;
+
+    color: #38BDF8;
+
+    font-size: 27px;
+}
+
+
+.workflow-card h4 {
+    color: white;
+
+    font-size: 15px;
+}
+
+
+.workflow-card p {
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+
+.step-number {
+    color: #38BDF8;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.workflow-arrow {
+    display: flex;
+
+    align-items: center;
+
+    color: #38BDF8;
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+
+.final-cta {
+    padding: 140px 0;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(37, 99, 235, 0.18),
+            transparent 50%
+        ),
+
+        #020617;
+}
+
+
+.final-cta > .container > span {
+    color: #38BDF8;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.final-cta h2 {
+    margin-top: 20px;
+
+    color: white;
+
+    font-size:
+        clamp(3rem, 6vw, 5rem);
+
+    line-height: 1;
+
+    font-weight: 300;
+}
+
+
+.final-cta strong {
+    background:
+        linear-gradient(
+            90deg,
+            #22D3EE,
+            #8B5CF6
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.glass-footer {
+    padding: 50px 0;
+
+    background: #01030A;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+
+.footer-logo {
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+.footer-logo span {
+    color: #38BDF8;
+}
+
+
+.glass-footer p {
+    font-size: 11px;
+
+    color: #64748B;
+
+    margin: 10px 0;
+}
+
+
+.glass-footer small {
+    color: #475569;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   HOMEPAGE TABLET
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .desktop-nav {
+        display: none;
+    }
+
+
+    .hero {
+        padding-top: 140px;
+    }
+
+
+    .hero-heading {
+        font-size: 3.8rem;
+    }
+
+
+    .hero-map-visual {
+        margin-top: 60px;
+    }
+
+
+    .workflow-container {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================================
+   HOMEPAGE MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .glass-navbar {
+        left: 10px;
+
+        right: 10px;
+    }
+
+
+    .navbar-inner {
+        padding: 8px 10px;
+    }
+
+
+    .nav-buttons {
+        display: none;
+    }
+
+
+    .hero-heading {
+        font-size: 3rem;
+
+        letter-spacing: -2px;
+    }
+
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+
+    .primary-glass-btn,
+    .secondary-glass-btn {
+        justify-content: center;
+    }
+
+
+    .hero-trust {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    .hero-map-visual {
+        height: 390px;
+    }
+
+
+    .location-info {
+        right: 15px;
+
+        top: 25px;
+    }
+
+
+    .ai-info {
+        right: 10px;
+
+        top: 170px;
+    }
+
+
+    .routing-info {
+        right: 25px;
+
+        bottom: 25px;
+    }
+
+
+    .glass-stats {
+        grid-template-columns: 1fr;
+    }
+
+
+    .stat-box {
+        border-right: none;
+
+        border-bottom:
+            1px solid
+            rgba(255, 255, 255, 0.08);
+    }
+
+
+    .stat-box:last-child {
+        border-bottom: none;
+    }
+
+
+    .workflow-container {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+
+    .workflow-arrow {
+        transform: rotate(90deg);
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+
+    .brand-logo {
+        width: 40px;
+
+        height: 40px;
+    }
+
+
+    .hero-heading {
+        font-size: 2.6rem;
+    }
+
+
+    .hero-text {
+        font-size: 14px;
+    }
+
+
+    .hero-map-visual {
+        height: 350px;
+    }
+
+
+    .floating-info {
+        min-width: 165px;
+
+        padding: 10px 12px;
+    }
+
+
+    .location-info {
+        right: 10px;
+
+        top: 15px;
+    }
+
+
+    .ai-info {
+        right: 5px;
+
+        top: 145px;
+    }
+
+
+    .routing-info {
+        right: 15px;
+
+        bottom: 15px;
+    }
+
+}
+
+/* =========================================================
+   REPORT PAGE - ORIGINAL CIVICLENS DESIGN
+   ========================================================= */
+
+body:has(.report-card) {
+    background: linear-gradient(
+        135deg,
+        #0F172A,
+        #111827,
+        #1E293B
+    );
+
+    color: #111827;
+}
+
+
+/* Report navbar */
+body:has(.report-card) .navbar {
+    background: transparent !important;
+    backdrop-filter: none;
+    padding-top: 18px;
+}
+
+
+/* Report card */
+.report-card {
+    max-width: 750px;
+    margin: 35px auto 50px;
+
+    background: #ffffff;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.35);
+}
+
+
+/* Report heading */
+.report-card h1 {
+    color: #111827;
+    font-weight: 700;
+}
+
+
+/* Report subtitle */
+.report-card p {
+    color: #64748B;
+}
+
+
+/* Form labels */
+.report-card .form-label {
+    color: #111827;
+}
+
+
+/* File input */
+.report-card input[type="file"] {
+    width: 100%;
+
+    border: 1px solid #CBD5E1;
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+    background: white;
+
+    color: #334155;
+}
+
+
+/* Textarea */
+.report-card textarea {
+    width: 100%;
+
+    min-height: 120px;
+
+    resize: vertical;
+
+    border: 1px solid #CBD5E1;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* Textarea focus */
+.report-card textarea:focus {
+    outline: none;
+
+    border-color: #2563EB;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.12);
+}
+
+
+/* Location section */
+.location-box {
+    width: 100%;
+
+    border: 2px dashed #2563EB;
+
+    border-radius: 15px;
+
+    background: #F8FAFC;
+
+    overflow: hidden;
+}
+
+
+/* Map */
+#map {
+    width: 100%;
+
+    height: 250px;
+
+    border-radius: 13px;
+
+    overflow: hidden;
+}
+
+
+/* Location button */
+.location-box .text-center {
+    padding: 12px;
+
+    margin-top: 0;
+}
+
+/* =========================================================
+   REPORT PAGE - ALL BUTTONS
+   ========================================================= */
+
+/* Submit Complaint */
+.report-card + .text-center .btn-primary,
+form .text-center .btn-primary {
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #4F46E5
+    ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 28px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+
+    font-weight: 600 !important;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.30) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+
+/* Submit hover */
+form .text-center .btn-primary:hover {
+    background: linear-gradient(
+        135deg,
+        #1D4ED8,
+        #4338CA
+    ) !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.45) !important;
+}
+
+
+/* =========================================================
+   CANCEL COMPLAINT
+   ========================================================= */
+
+form .text-center .btn-outline-light {
+    background: rgba(255, 255, 255, 0.75) !important;
+
+    border: 1px solid #CBD5E1 !important;
+
+    color: #334155 !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 28px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+
+    font-weight: 600 !important;
+
+    box-shadow:
+        0 5px 15px rgba(15, 23, 42, 0.08) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+
+/* Cancel hover */
+form .text-center .btn-outline-light:hover {
+    background: #F1F5F9 !important;
+
+    border-color: #94A3B8 !important;
+
+    color: #0F172A !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.12) !important;
+}
+
+
+/* =========================================================
+   USE MY LOCATION
+   ========================================================= */
+
+.location-box .btn-primary {
+    background: linear-gradient(
+        135deg,
+        #0EA5E9,
+        #2563EB
+    ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+
+    font-weight: 600 !important;
+
+    box-shadow:
+        0 8px 20px rgba(14, 165, 233, 0.30) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+
+.location-box .btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(14, 165, 233, 0.45) !important;
+}
+
+
+/* Click animation */
+form button:active,
+form a.btn:active {
+    transform: scale(0.97) !important;
+}
+
+@media (max-width: 767px) {
+
+    .report-card {
+        margin: 20px 15px 40px;
+
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+    #map {
+        height: 250px;
+    }
+
+}
+
+/* =========================================================
+   CIVICLENS - REPORT PAGE GLASSMORPHISM
+   ========================================================= */
+
+/* Report page background */
+body:has(.report-card) {
+    background:
+        linear-gradient(
+            rgba(3, 12, 35, 0.82),
+            rgba(3, 12, 35, 0.92)
+        ),
+        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+    color: white;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+body:has(.report-card) .navbar {
+    margin: 18px 3%;
+
+    padding: 15px 25px;
+
+    border-radius: 20px;
+
+    background: rgba(8, 25, 55, 0.55) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+body:has(.report-card) .navbar-brand {
+    color: white !important;
+    font-weight: 700;
+}
+
+
+/* Home button */
+body:has(.report-card) .navbar .btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border-radius: 12px;
+
+    color: white;
+
+    transition: all 0.3s ease;
+}
+
+
+body:has(.report-card) .navbar .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   MAIN REPORT CARD
+   ========================================================= */
+
+.report-card {
+    max-width: 850px;
+
+    margin: 45px auto 25px;
+
+    padding: 42px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(15, 35, 70, 0.72),
+            rgba(8, 20, 45, 0.68)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(22px);
+
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45),
+        0 0 45px rgba(37, 99, 235, 0.12);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Glowing border */
+.report-card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    border-radius: 24px;
+
+    padding: 1px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(14, 165, 233, 0.7),
+            transparent 40%,
+            rgba(139, 92, 246, 0.7)
+        );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   REPORT HEADING
+   ========================================================= */
+
+.report-card h1 {
+    color: white !important;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+
+.report-card > p {
+    color: #CBD5E1 !important;
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   FORM LABELS
+   ========================================================= */
+
+.report-card label,
+.report-card .form-label {
+    color: #F8FAFC !important;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   FILE INPUT
+   ========================================================= */
+
+.report-card input[type="file"] {
+    width: 100%;
+
+    background: rgba(5, 20, 45, 0.65);
+
+    color: #CBD5E1;
+
+    border: 1px solid rgba(148, 163, 184, 0.3);
+
+    border-radius: 12px;
+
+    padding: 11px;
+
+    transition: all 0.3s ease;
+}
+
+
+.report-card input[type="file"]:hover {
+    border-color: rgba(56, 189, 248, 0.7);
+
+    background: rgba(15, 35, 70, 0.8);
+}
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.report-card textarea {
+    width: 100%;
+
+    min-height: 125px;
+
+    resize: vertical;
+
+    background: rgba(5, 20, 45, 0.65) !important;
+
+    color: white !important;
+
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+
+    border-radius: 12px !important;
+
+    padding: 14px;
+
+    font-family: 'Poppins', sans-serif;
+
+    transition: all 0.3s ease;
+}
+
+
+.report-card textarea::placeholder {
+    color: #94A3B8;
+}
+
+
+.report-card textarea:focus {
+    outline: none;
+
+    border-color: #38BDF8 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.12),
+        0 0 20px rgba(56, 189, 248, 0.08);
+
+    background: rgba(7, 25, 55, 0.85) !important;
+}
+
+
+/* =========================================================
+   LOCATION BOX
+   ========================================================= */
+
+.location-box {
+    width: 100%;
+
+    background: rgba(5, 20, 45, 0.45) !important;
+
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+
+    border-radius: 16px !important;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Google map */
+#map {
+    width: 100%;
+
+    height: 280px;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   USE MY LOCATION
+   ========================================================= */
+
+.location-box .btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #0EA5E9,
+            #4F46E5
+        ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 28px !important;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+
+.location-box .btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 35px rgba(37, 99, 235, 0.5);
+}
+
+
+/* =========================================================
+   BOTTOM BUTTON AREA
+   ========================================================= */
+
+form > .text-center {
+    margin-top: 25px;
+}
+
+
+/* Submit */
+form .text-center .btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #2563EB,
+            #7C3AED
+        ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 30px !important;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 8px 25px rgba(79, 70, 229, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+
+form .text-center .btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 14px 35px rgba(79, 70, 229, 0.5);
+}
+
+
+/* Cancel */
+form .text-center .btn-outline-light {
+    background: rgba(5, 20, 45, 0.45) !important;
+
+    border: 1px solid rgba(148, 163, 184, 0.4) !important;
+
+    color: #F8FAFC !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 30px !important;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-weight: 600;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
+}
+
+
+form .text-center .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+
+    border-color: rgba(255, 255, 255, 0.7) !important;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body:has(.report-card) {
+        background-attachment: scroll;
+    }
+
+    body:has(.report-card) .navbar {
+        margin: 10px;
+    }
+
+    .report-card {
+        margin: 25px 15px 35px;
+
+        padding: 25px 18px;
+
+        border-radius: 20px;
+    }
+
+    .report-card h1 {
+        font-size: 30px;
+    }
+
+    #map {
+        height: 250px;
+    }
+
+    form .text-center {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    form .text-center .btn {
+        width: 100%;
+
+        margin: 0 !important;
+    }
+}
+
+/* ==========================================
+   REPORT BUTTON HOVER - FINAL
+   ========================================== */
+
+/* ==========================================
+   SUBMIT COMPLAINT BUTTON
+   ========================================== */
+
+button[type="submit"] {
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #7C3AED
+    ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 30px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease !important;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.30) !important;
+}
+
+
+/* HOVER */
+button[type="submit"]:hover {
+    background: linear-gradient(
+        135deg,
+        #3B82F6,
+        #8B5CF6
+    ) !important;
+
+    color: white !important;
+
+    transform: translateY(-5px) !important;
+
+    box-shadow:
+        0 15px 35px rgba(99, 102, 241, 0.55),
+        0 0 25px rgba(59, 130, 246, 0.35) !important;
+}
+
+
+/* CLICK */
+button[type="submit"]:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}/* ==========================================
+   SUBMIT COMPLAINT BUTTON
+   ========================================== */
+
+button[type="submit"] {
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #7C3AED
+    ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    border-radius: 12px !important;
+
+    padding: 13px 30px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease !important;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.30) !important;
+}
+
+
+/* HOVER */
+button[type="submit"]:hover {
+    background: linear-gradient(
+        135deg,
+        #3B82F6,
+        #8B5CF6
+    ) !important;
+
+    color: white !important;
+
+    transform: translateY(-5px) !important;
+
+    box-shadow:
+        0 15px 35px rgba(99, 102, 241, 0.55),
+        0 0 25px rgba(59, 130, 246, 0.35) !important;
+}
+
+
+/* CLICK */
+button[type="submit"]:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* CANCEL BUTTON */
+.btn.btn-outline-light.btn-lg.px-5 {
+    background: rgba(5, 20, 45, 0.45) !important;
+
+    border: 1px solid rgba(148, 163, 184, 0.45) !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    transition: all 0.3s ease !important;
+}
+
+.btn.btn-outline-light.btn-lg.px-5:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    border-color: #60A5FA !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-5px) !important;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35),
+        0 0 22px rgba(96, 165, 250, 0.35) !important;
+}
+
+
+/* CLICK */
+.btn.btn-primary.btn-lg.px-5.me-3:active,
+.btn.btn-outline-light.btn-lg.px-5:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}

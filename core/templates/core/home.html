@@ -1,0 +1,848 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicLens AI</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body class="home-page">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="glass-navbar">
+
+    <div class="container-fluid px-lg-5">
+
+        <div class="navbar-inner">
+
+            <!-- LOGO -->
+
+            <a href="/" class="brand">
+
+                <div class="brand-logo">
+                    <i class="bi bi-pin-map-fill"></i>
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        CivicLens <span>AI</span>
+                    </div>
+
+                    <small>
+                        Smarter Cities. Faster Action.
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="desktop-nav">
+
+                <a href="/" class="active">
+                    Home
+                </a>
+
+                <a href="#features">
+                    Features
+                </a>
+
+                <a href="#how-it-works">
+                    How It Works
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="nav-buttons">
+
+                <a href="#" class="login-btn">
+                    Login
+                </a>
+
+                <a href="#" class="register-btn">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-background"></div>
+
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+
+    <div class="container hero-container">
+
+        <div class="row align-items-center">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6">
+
+                <div class="ai-badge">
+
+                    <i class="bi bi-stars"></i>
+
+                    AI-POWERED CIVIC PLATFORM
+
+                </div>
+
+
+                <h1 class="hero-heading">
+
+                    Smarter Cities.
+
+                    <br>
+
+                    <span>Faster Action.</span>
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    CivicLens AI empowers citizens to report civic issues
+                    using Artificial Intelligence, GPS and intelligent
+                    department routing.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="{% url 'report_issue' %}"
+                        class="primary-glass-btn"
+                    >
+
+                        <i class="bi bi-rocket-takeoff"></i>
+
+                        Report an Issue
+
+                    </a>
+
+
+                    <a
+                        href="#how-it-works"
+                        class="secondary-glass-btn"
+                    >
+
+                        <i class="bi bi-play-fill"></i>
+
+                        Explore Platform
+
+                    </a>
+
+                </div>
+
+
+                <!-- TRUST ITEMS -->
+
+                <div class="hero-trust">
+
+                    <span>
+                        <i class="bi bi-cpu"></i>
+                        AI Detection
+                    </span>
+
+                    <span>
+                        <i class="bi bi-geo-alt"></i>
+                        GPS Location
+                    </span>
+
+                    <span>
+                        <i class="bi bi-building"></i>
+                        Smart Routing
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-map-visual">
+
+
+                    <!-- CITY BACKGROUND -->
+
+                    <div class="city-image"></div>
+
+
+                    <!-- MAP GRID -->
+
+                    <div class="map-grid"></div>
+
+
+                    <!-- MAIN LOCATION -->
+
+                    <div class="main-location">
+
+                        <div class="location-ring"></div>
+
+                        <div class="location-pin">
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOCATION CARD -->
+
+                    <div class="floating-info location-info">
+
+                        <div class="info-icon blue-icon">
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Location Detected
+                            </strong>
+
+                            <small>
+                                GPS coordinates captured
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI CARD -->
+
+                    <div class="floating-info ai-info">
+
+                        <div class="info-icon purple-icon">
+
+                            <i class="bi bi-cpu-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                AI Analysis
+                            </strong>
+
+                            <small>
+                                Issue identified
+                            </small>
+
+                            <span class="issue-tag">
+                                Pothole
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ROUTING CARD -->
+
+                    <div class="floating-info routing-info">
+
+                        <div class="info-icon orange-icon">
+
+                            <i class="bi bi-building"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Smart Routing
+                            </strong>
+
+                            <small>
+                                Municipal Department
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="stats-wrapper">
+
+    <div class="container">
+
+        <div class="glass-stats">
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon blue-icon">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        0
+                    </h2>
+
+                    <p>
+                        Issues Reported
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon green-icon">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        97%
+                    </h2>
+
+                    <p>
+                        AI Detection Accuracy
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon purple-icon">
+                    <i class="bi bi-buildings"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        25+
+                    </h2>
+
+                    <p>
+                        Cities Connected
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section
+    id="features"
+    class="glass-section"
+>
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <span>
+                WHY CIVICLENS AI?
+            </span>
+
+            <h2>
+                One platform connecting
+                <strong>citizens, AI and civic departments.</strong>
+            </h2>
+
+        </div>
+
+
+
+        <div class="row g-3">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon blue-icon">
+
+                        <i class="bi bi-cpu"></i>
+
+                    </div>
+
+                    <h4>
+                        AI Issue Detection
+                    </h4>
+
+                    <p>
+                        Analyze uploaded images and identify
+                        civic problems automatically.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon green-icon">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                    </div>
+
+                    <h4>
+                        GPS Location
+                    </h4>
+
+                    <p>
+                        Capture the exact location of a civic
+                        issue using device GPS.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon purple-icon">
+
+                        <i class="bi bi-map"></i>
+
+                    </div>
+
+                    <h4>
+                        Interactive Maps
+                    </h4>
+
+                    <p>
+                        Visualize and select complaint locations
+                        using interactive maps.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 4 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon orange-icon">
+
+                        <i class="bi bi-building"></i>
+
+                    </div>
+
+                    <h4>
+                        Smart Routing
+                    </h4>
+
+                    <p>
+                        Automatically route complaints to
+                        the appropriate civic department.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 5 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon pink-icon">
+
+                        <i class="bi bi-translate"></i>
+
+                    </div>
+
+                    <h4>
+                        Multilingual Support
+                    </h4>
+
+                    <p>
+                        Make civic reporting accessible
+                        across different languages.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 6 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-glass">
+
+                    <div class="feature-icon cyan-icon">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                    </div>
+
+                    <h4>
+                        Complaint Tracking
+                    </h4>
+
+                    <p>
+                        Track complaints from submission
+                        to resolution.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section
+    id="how-it-works"
+    class="glass-section workflow-section"
+>
+
+    <div class="container">
+
+
+        <div class="section-title text-center">
+
+            <span>
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                From report to
+                <strong>resolution.</strong>
+            </h2>
+
+        </div>
+
+
+        <div class="workflow-container">
+
+
+            <div class="workflow-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <i class="bi bi-file-earmark-text"></i>
+
+                <h4>
+                    Report
+                </h4>
+
+                <p>
+                    Citizen uploads an image and
+                    describes the issue.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <i class="bi bi-cpu"></i>
+
+                <h4>
+                    Detect
+                </h4>
+
+                <p>
+                    AI analyzes the image and
+                    identifies the issue.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <i class="bi bi-geo-alt"></i>
+
+                <h4>
+                    Locate
+                </h4>
+
+                <p>
+                    GPS captures the complaint
+                    location.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <i class="bi bi-building"></i>
+
+                <h4>
+                    Route
+                </h4>
+
+                <p>
+                    Complaint reaches the correct
+                    civic department.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="step-number">
+                    05
+                </div>
+
+                <i class="bi bi-check-circle"></i>
+
+                <h4>
+                    Resolve
+                </h4>
+
+                <p>
+                    Officers resolve the issue and
+                    update its status.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section id="about" class="final-cta">
+
+    <div class="container text-center">
+
+        <span>
+            BUILD A SMARTER CITY
+        </span>
+
+        <h2>
+            Your city.
+            <br>
+            Your voice.
+            <br>
+            <strong>Our technology.</strong>
+        </h2>
+
+        <a
+            href="{% url 'report_issue' %}"
+            class="primary-glass-btn"
+        >
+
+            <i class="bi bi-rocket-takeoff"></i>
+
+            Report a Civic Issue
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="glass-footer">
+
+    <div class="container text-center">
+
+        <div class="footer-logo">
+            <i class="bi bi-pin-map-fill"></i>
+            CivicLens <span>AI</span>
+        </div>
+
+        <p>
+            AI-powered technology for smarter civic reporting.
+        </p>
+
+        <small>
+            © 2026 CivicLens AI
+        </small>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
