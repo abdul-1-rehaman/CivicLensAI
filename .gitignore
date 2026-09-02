@@ -23,3 +23,4 @@ core/static/core/config.js
 # OS
 .DS_Store
 Thumbs.db
+complaints/

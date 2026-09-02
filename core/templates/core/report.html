@@ -54,7 +54,7 @@
 
                     <!-- Image Upload -->
 
-                        <form method="POST">
+                        <form method="POST" enctype="multipart/form-data">
                             {% csrf_token %}
 
                             <div class="mb-4">
@@ -132,14 +132,14 @@
 
                         <button
                             type="submit"
-                            class="btn btn-primary btn-lg px-5 mme-3"
+                            class="btn btn-primary btn-lg px-5 complaint-action-btn"
                         >
                              Submit Complaint
                         </button>
 
                         <a
                             href="/"
-                            class="btn btn-outline-light btn-lg px-5"
+                            class="btn btn-primary btn-lg px-5 complaint-action-btn"
                         >
                             ✕ Cancel Complaint
                         </a>
@@ -186,39 +186,20 @@ async function initMap() {
 
 
 function getLocation() {
-
     if (!navigator.geolocation) {
         alert("Geolocation is not supported by your browser.");
         return;
     }
 
     navigator.geolocation.getCurrentPosition(
+        function (position) {
 
-        function(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
 
-            const latitude =
-                position.coords.latitude;
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
 
-            const longitude =
-                position.coords.longitude;
-
-            const accuracy =
-                position.coords.accuracy;
-
-            console.log("Latitude:", latitude);
-            console.log("Longitude:", longitude);
-            console.log("Accuracy:", accuracy, "meters");
-
-
-            // Store coordinates
-            document.getElementById("latitude").value =
-                latitude;
-
-            document.getElementById("longitude").value =
-                longitude;
-
-
-            // Move Google Map to user's location
             map.setCenter({
                 lat: latitude,
                 lng: longitude
@@ -226,33 +207,23 @@ function getLocation() {
 
             map.setZoom(17);
 
-
-            // Remove previous marker
             if (marker) {
                 marker.map = null;
             }
 
-
-            // Create new Google Maps marker
             marker = new AdvancedMarkerElement({
                 map: map,
-
                 position: {
                     lat: latitude,
                     lng: longitude
                 },
-
                 title: "Your Location",
-
                 gmpDraggable: true
             });
 
+            marker.addListener("dragend", function () {
 
-            // Update coordinates when marker is dragged
-            marker.addListener("dragend", function() {
-
-                const position =
-                    marker.position;
+                const position = marker.position;
 
                 const newLatitude =
                     typeof position.lat === "function"
@@ -264,72 +235,111 @@ function getLocation() {
                         ? position.lng()
                         : position.lng;
 
+                document.getElementById("latitude").value =
+                    newLatitude;
+
+                document.getElementById("longitude").value =
+                    newLongitude;
+            });
+
+            console.log("Location successfully detected.");
+        },
+
+        function (error) {
+
+            console.log("Geolocation error:", error);
+
+            if (error.code === 1) {
+                alert("Location permission was denied.");
+            } else if (error.code === 2) {
+                alert("Your location could not be determined.");
+            } else if (error.code === 3) {
+                alert("Location request timed out.");
+            } else {
+                alert("Unable to get your location.");
+            }
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 30000,
+            maximumAge: 0
+        }
+    );
+}function getLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
+
+            map.setCenter({
+                lat: latitude,
+                lng: longitude
+            });
+
+            map.setZoom(17);
+
+            if (marker) {
+                marker.map = null;
+            }
+
+            marker = new AdvancedMarkerElement({
+                map: map,
+                position: {
+                    lat: latitude,
+                    lng: longitude
+                },
+                title: "Your Location",
+                gmpDraggable: true
+            });
+
+            marker.addListener("dragend", function () {
+
+                const position = marker.position;
+
+                const newLatitude =
+                    typeof position.lat === "function"
+                        ? position.lat()
+                        : position.lat;
+
+                const newLongitude =
+                    typeof position.lng === "function"
+                        ? position.lng()
+                        : position.lng;
 
                 document.getElementById("latitude").value =
                     newLatitude;
 
                 document.getElementById("longitude").value =
                     newLongitude;
-
-
-                console.log(
-                    "New Latitude:",
-                    newLatitude
-                );
-
-                console.log(
-                    "New Longitude:",
-                    newLongitude
-                );
             });
 
-
-            console.log(
-                "Location successfully detected!"
-            );
+            console.log("Location successfully detected.");
         },
 
+        function (error) {
 
-        function(error) {
-
-            console.log(
-                "Geolocation error:",
-                error
-            );
-
+            console.log("Geolocation error:", error);
 
             if (error.code === 1) {
-
-                alert(
-                    "Location permission was denied. Please allow location access."
-                );
-
-            }
-
-            else if (error.code === 2) {
-
-                alert(
-                    "Your location could not be determined."
-                );
-
-            }
-
-            else if (error.code === 3) {
-
-                alert(
-                    "Location request timed out. Please try again."
-                );
-
-            }
-
-            else {
-
-                alert(
-                    "Unable to get your location."
-                );
+                alert("Location permission was denied.");
+            } else if (error.code === 2) {
+                alert("Your location could not be determined.");
+            } else if (error.code === 3) {
+                alert("Location request timed out.");
+            } else {
+                alert("Unable to get your location.");
             }
         },
-
 
         {
             enableHighAccuracy: true,
@@ -342,9 +352,18 @@ function getLocation() {
 
 
 <!-- Google Maps API -->
-<script
-    async
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAV2pcoCGYBX1NLHAJbdhS8VbttW3lEyc4&loading=async&callback=initMap">
+<script src="{% static 'core/config.js' %}"></script>
+
+<script>
+    const googleMapsScript = document.createElement("script");
+
+    googleMapsScript.src =
+        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&loading=async&callback=initMap`;
+
+    googleMapsScript.async = true;
+    googleMapsScript.defer = true;
+
+    document.head.appendChild(googleMapsScript);
 </script>
 
 </body>
