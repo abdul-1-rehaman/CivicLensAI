@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Change Contact Number | CivicLens AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 20px;
+
+            background: #071A2B;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: #F7F4EC;
+        }
+
+        .phone-card {
+            width: 100%;
+            max-width: 500px;
+
+            padding: 38px;
+
+            background: #0E2636;
+
+            border: 1px solid
+                rgba(141, 227, 164, 0.16);
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.35);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 22px;
+
+            border-radius: 50%;
+
+            background: #8DE3A4;
+
+            color: #071A2B;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+
+            color: #8C98A4;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+        .current-number {
+            margin-bottom: 25px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+            color: #8C98A4;
+
+            font-size: 13px;
+        }
+
+        .current-number strong {
+            color: #F7F4EC;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #DDE5E9;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+
+            height: 52px;
+
+            padding: 0 16px;
+
+            border-radius: 13px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            background: #0B1D2B;
+
+            color: #FFFFFF;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.25s ease;
+        }
+
+        input:focus {
+            border-color: #45B99B;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(69, 185, 155, 0.12);
+        }
+
+        .otp-section {
+            display: none;
+
+            margin-top: 22px;
+        }
+
+        .otp-section.show {
+            display: block;
+        }
+
+        #otp {
+            text-align: center;
+
+            letter-spacing: 8px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+        .status {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            font-size: 14px;
+
+            line-height: 1.4;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background:
+                rgba(34, 197, 94, 0.10);
+
+            border:
+                1px solid
+                rgba(34, 197, 94, 0.25);
+
+            color: #86EFA0;
+        }
+
+        .status.error {
+            background:
+                rgba(239, 68, 68, 0.10);
+
+            border:
+                1px solid
+                rgba(239, 68, 68, 0.30);
+
+            color: #FCA5A5;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 0 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .send-btn {
+            margin-top: 24px;
+            width: fit-content;
+            min-width: 120px;
+            appearance: none;
+            border: 1px solid #8DE3A4 !important;
+            background: #8DE3A4 !important;
+            color: #071A2B !important;
+        }
+
+        .verify-btn {
+            margin-top: 20px;
+            width: fit-content;
+            min-width: 120px;
+            appearance: none;
+            border: 1px solid #8DE3A4 !important;
+            background: #8DE3A4 !important;
+            color: #071A2B !important;
+        }
+        
+
+        .send-btn:hover,
+        .verify-btn:hover {
+            background: #A4EAAF !important;
+            border-color: #A4EAAF !important;
+            transform: translateY(-1px);
+        }
+
+        .cancel-btn {
+            width: 100%;
+            height: 50px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid
+                rgba(255, 255, 255, 0.14);
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            color: #F7F4EC;
+
+            text-decoration: none;
+
+            border-radius: 999px;
+        }
+
+        .cancel-btn:hover {
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            transform: translateY(-1px);
+        }
+
+        .change-phone-btn {
+            margin-top: 20px;
+            min-width: 220px;
+
+            border: 1px solid #8DE3A4;
+            background: #8DE3A4;
+            color: #071A2B;
+
+            height: 50px;
+            padding: 0 24px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 999px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .change-phone-btn:hover {
+            background: #A4EAAF;
+            border-color: #A4EAAF;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 600px) {
+
+        .phone-card {
+            padding: 28px 22px;
+        }
+
+        .send-btn,
+        .verify-btn {
+            width: 100%;
+        }
+
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="phone-card">
+
+        <div class="icon">
+
+            <svg
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <rect
+                    x="7"
+                    y="2"
+                    width="10"
+                    height="20"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                />
+
+                <circle
+                    cx="12"
+                    cy="18"
+                    r="1"
+                    fill="currentColor"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <h1>
+            Change Contact Number
+        </h1>
+
+
+        <p class="subtitle">
+            Verify your new phone number with OTP
+            before changing it on your CivicLens account.
+        </p>
+
+
+        <div class="current-number">
+
+            Current number:
+
+            <strong>
+                {{ user.username }}
+            </strong>
+
+        </div>
+
+        {% if error %}
+            <div class="status show error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form
+            method="POST"
+            id="changePhoneForm"
+        >
+
+            {% csrf_token %}
+
+
+            <input
+                type="hidden"
+                name="msg91_token"
+                id="msg91_token"
+            >
+
+
+            <label for="phone">
+                New Contact Number
+            </label>
+
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="Enter 10-digit mobile number"
+                required
+            >
+
+
+            <button
+                type="button"
+                id="sendOtpBtn"
+                class="btn send-btn"
+                onclick="sendChangePhoneOTP()"
+            >
+                Send OTP
+            </button>
+
+
+            <div
+                id="otpSection"
+                class="otp-section"
+            >
+
+                <label for="otp">
+                    Enter OTP
+                </label>
+
+
+                <input
+                    type="text"
+                    id="otp"
+                    maxlength="4"
+                    inputmode="numeric"
+                    placeholder="••••"
+                    autocomplete="one-time-code"
+                >
+
+
+                <button
+                    type="button"
+                    id="verifyOtpBtn"
+                    class="btn verify-btn"
+                    onclick="verifyChangePhoneOTP()"
+                >
+                    Verify OTP
+                </button>
+
+                <button
+                    type="submit"
+                    id="changePhoneBtn"
+                    class="btn change-phone-btn"
+                    style="display: none;"
+                >
+                    Change Contact Number
+                </button>
+
+            </div>
+
+
+            <div
+                id="status"
+                class="status"
+            ></div>
+
+
+            <div class="buttons">
+
+                <a
+                    href="{% url 'home' %}"
+                    class="btn cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+         /*
+    ============================================================
+    HELPER FUNCTIONS
+    ============================================================
+    */
+
+    function showStatus(message, type) {
+
+        const status =
+            document.getElementById("status");
+
+        status.textContent = message;
+
+        status.className =
+            "status show " + type;
+    }
+
+
+    function hideStatus() {
+
+        const status =
+            document.getElementById("status");
+
+        status.className = "status";
+        status.textContent = "";
+    }
+
+    /*
+    ============================================================
+    SEND OTP FOR CHANGE CONTACT NUMBER
+    ============================================================
+    */
+
+    async function sendChangePhoneOTP() {
+
+    hideStatus();
+
+    const phoneInput =
+        document.getElementById("phone");
+
+    let phone =
+        phoneInput.value
+            .trim()
+            .replace(/\s+/g, "")
+            .replace(/-/g, "");
+
+    if (phone.startsWith("+91")) {
+        phone = phone.substring(3);
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+
+        showStatus(
+            "Please enter a valid 10-digit mobile number.",
+            "error"
+        );
+
+        phoneInput.focus();
+
+        return;
+    }
+
+    const sendButton =
+        document.getElementById("sendOtpBtn");
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Checking...";
+
+    /*
+    ============================================================
+    CHECK WHETHER NUMBER IS ALREADY REGISTERED
+    ============================================================
+    */
+
+    try {
+
+        const response = await fetch(
+            "{% url 'check_phone_available' %}",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded",
+                    "X-CSRFToken":
+                        document.querySelector(
+                            "[name=csrfmiddlewaretoken]"
+                        ).value
+                },
+
+                body:
+                    "phone=" +
+                    encodeURIComponent(phone)
+            }
+        );
+
+        const result =
+            await response.json();
+
+        if (!result.available) {
+
+            showStatus(
+                result.error ||
+                "This phone number is already registered.",
+                "error"
+            );
+
+            sendButton.disabled = false;
+            sendButton.textContent = "Send OTP";
+
+            return;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "PHONE AVAILABILITY CHECK ERROR:",
+            error
+        );
+
+        showStatus(
+            "Unable to check this phone number. Please try again.",
+            "error"
+        );
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send OTP";
+
+        return;
+    }
+
+
+    /*
+    ============================================================
+    NUMBER IS AVAILABLE → SEND MSG91 OTP
+    ============================================================
+    */
+
+    if (typeof window.sendOtp !== "function") {
+
+        showStatus(
+            "MSG91 is still loading. Please wait a moment and try again.",
+            "error"
+        );
+
+        console.error(
+            "MSG91 sendOtp() is not available."
+        );
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send OTP";
+
+        return;
+    }
+
+
+    const identifier =
+        "91" + phone;
+
+    sendButton.textContent =
+        "Sending OTP...";
+
+
+    console.log(
+        "Sending OTP to:",
+        identifier
+    );
+
+
+    window.sendOtp(
+
+        identifier,
+
+        function(data) {
+
+            console.log(
+                "========== CHANGE PHONE OTP SENT =========="
+            );
+
+            console.log(data);
+
+
+            const otpSection =
+                document.getElementById("otpSection");
+
+            otpSection.classList.add("show");
+            otpSection.style.display = "block";
+
+
+            const otpInput =
+                document.getElementById("otp");
+
+            otpInput.value = "";
+            otpInput.focus();
+
+
+            showStatus(
+                "OTP sent successfully. Please enter the 4-digit OTP.",
+                "success"
+            );
+
+
+            sendButton.disabled = false;
+            sendButton.textContent =
+                "Send OTP Again";
+
+        },
+
+       function(error) {
+
+            console.error(
+                "========== MSG91 CHANGE PHONE SEND ERROR =========="
+            );
+
+            console.error("FULL ERROR:", error);
+            console.log("PHONE SENT TO MSG91:", identifier);
+
+            showStatus(
+                "Unable to send OTP. Please try again.",
+                "error"
+            );
+
+            sendButton.disabled = false;
+            sendButton.textContent = "Send OTP";
+
+        }
+    );
+}
+
+    /*
+    ============================================================
+    VERIFY OTP
+    ============================================================
+    */
+
+    function verifyChangePhoneOTP() {
+
+        hideStatus();
+
+        const otpInput =
+            document.getElementById("otp");
+
+        const otp =
+            otpInput.value.trim();
+
+        if (!/^\d{4}$/.test(otp)) {
+
+            showStatus(
+                "Please enter the 4-digit OTP.",
+                "error"
+            );
+
+            otpInput.focus();
+
+            return;
+        }
+
+        if (typeof window.verifyOtp !== "function") {
+
+            showStatus(
+                "MSG91 verification is not ready. Please refresh the page and try again.",
+                "error"
+            );
+
+            console.error(
+                "MSG91 verifyOtp() is not available."
+            );
+
+            return;
+        }
+
+        const verifyButton =
+            document.getElementById("verifyOtpBtn");
+
+        verifyButton.disabled = true;
+        verifyButton.textContent = "Verifying...";
+
+        console.log(
+            "========== VERIFYING CHANGE PHONE OTP =========="
+        );
+
+        window.verifyOtp(
+
+            otp,
+
+            function(data) {
+
+                console.log(
+                    "========== CHANGE PHONE OTP VERIFIED =========="
+                );
+
+                console.log(data);
+
+                /*
+                MSG91 returns the access token
+                in data.message.
+                */
+
+                const token =
+                    data &&
+                    (
+                        data.message ||
+                        data.access_token ||
+                        data.accessToken ||
+                        data.token
+                    );
+
+                if (!token) {
+
+                    console.error(
+                        "MSG91 verification succeeded but no access token was returned."
+                    );
+
+                    showStatus(
+                        "OTP was verified, but MSG91 did not return an access token.",
+                        "error"
+                    );
+
+                    verifyButton.disabled = false;
+                    verifyButton.textContent = "Verify OTP";
+
+                    return;
+                }
+
+                /*
+                Put the verified token into
+                the Django form.
+                */
+
+                document
+                    .getElementById("msg91_token")
+                    .value = token;
+
+               showStatus(
+                    "Phone verified successfully. Click 'Change Contact Number' to confirm the change.",
+                    "success"
+                );
+
+                verifyButton.style.display = "none";
+
+                const changePhoneButton =
+                    document.getElementById("changePhoneBtn");
+
+                changePhoneButton.style.display = "inline-flex";
+
+            },
+
+            function(error) {
+
+                console.error(
+                    "========== MSG91 CHANGE PHONE VERIFY ERROR =========="
+                );
+
+                console.error(error);
+
+                showStatus(
+                    "Invalid OTP. Please check the code and try again.",
+                    "error"
+                );
+
+                otpInput.value = "";
+                otpInput.focus();
+
+                verifyButton.disabled = false;
+                verifyButton.textContent = "Verify OTP";
+
+            }
+        );
+    }
+
+
+    /*
+    ============================================================
+    ONLY NUMBERS IN OTP FIELD
+    ============================================================
+    */
+
+    document
+        .getElementById("otp")
+        .addEventListener(
+            "input",
+            function() {
+
+                this.value =
+                    this.value
+                        .replace(/\D/g, "")
+                        .slice(0, 4);
+
+            }
+        );
+
+
+    /*
+    ============================================================
+    ONLY NUMBERS IN PHONE FIELD
+    ============================================================
+    */
+
+    document
+        .getElementById("phone")
+        .addEventListener(
+            "input",
+            function() {
+
+                this.value =
+                    this.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+
+            }
+        );
+
+</script>
+
+<script>
+
+    /*
+    ============================================================
+    MSG91 CONFIGURATION
+    ============================================================
+    */
+
+    var configuration = {
+
+        widgetId: "3669646f5256363632383633",
+
+        tokenAuth: "567718TBYdMRSkA6a9b0894P1",
+
+        identifier: "",
+
+        exposeMethods: true,
+
+        success: function(data) {
+
+            console.log(
+                "MSG91 widget success:",
+                data
+            );
+
+        },
+
+        failure: function(error) {
+
+            console.error(
+                "MSG91 widget failure:",
+                error
+            );
+
+        }
+    };
+
+</script>
+
+
+<!-- MSG91 OTP SDK -->
+
+<script
+    type="text/javascript"
+    src="https://verify.msg91.com/otp-provider.js"
+    onload="initSendOTP(configuration)"
+></script>
+</body>
+
+</html>

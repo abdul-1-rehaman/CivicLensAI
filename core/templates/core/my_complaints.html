@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | CivicLens AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #071A2B;
+            color: #F7F4EC;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #8DE3A4;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #A4EAAF;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #9AAAB5;
+            font-size: 14px;
+        }
+
+        .complaints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .complaint-card {
+            background: #0B2434;
+            border: 1px solid rgba(214, 179, 106, 0.28);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .complaint-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .acknowledgement {
+            color: #D6B36A;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(141, 227, 164, 0.12);
+            border: 1px solid rgba(141, 227, 164, 0.3);
+            color: #8DE3A4;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .complaint-content {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 22px;
+        }
+
+        .complaint-image {
+            width: 160px;
+            height: 120px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #071A2B;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .no-image {
+            width: 160px;
+            height: 120px;
+            border-radius: 14px;
+            background: #071A2B;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #647783;
+            font-size: 12px;
+        }
+
+        .category {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .description {
+            margin: 0 0 16px;
+            color: #B8C3CC;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #8C98A4;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            background: #0B2434;
+            border: 1px solid rgba(214, 179, 106, 0.28);
+            border-radius: 22px;
+            padding: 55px 25px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .empty-state p {
+            margin: 0 0 25px;
+            color: #9AAAB5;
+            font-size: 14px;
+        }
+
+        .report-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            height: 46px;
+            padding: 0 24px;
+
+            border-radius: 999px;
+            background: #8DE3A4;
+            color: #071A2B;
+
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: 0.25s ease;
+        }
+
+        .report-btn:hover {
+            background: #A4EAAF;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .complaint-content {
+                grid-template-columns: 1fr;
+            }
+
+            .complaint-image,
+            .no-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .complaint-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        .view-details-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            height: 42px;
+            padding: 0 20px;
+
+            border-radius: 999px;
+
+            background: transparent;
+            border: 1px solid #8DE3A4;
+
+            color: #8DE3A4;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.25s ease;
+        }
+
+        .view-details-btn:hover {
+            background: #8DE3A4;
+            color: #071A2B;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to Home
+    </a>
+
+    <div class="page-header">
+        <h1>My Complaints</h1>
+        <p>
+            Track the civic issues you have reported through CivicLens AI.
+        </p>
+    </div>
+
+    {% if complaints %}
+
+        <div class="complaints-list">
+
+            {% for complaint in complaints %}
+
+                <div class="complaint-card">
+
+                    <div class="complaint-top">
+
+                        <div class="acknowledgement">
+                            {{ complaint.acknowledgement_id }}
+                        </div>
+
+                        <div class="status">
+                            {{ complaint.status }}
+                        </div>
+
+                    </div>
+
+                    <div class="complaint-content">
+
+                        {% if complaint.image %}
+                            <img
+                                src="{{ complaint.image.url }}"
+                                alt="Complaint image"
+                                class="complaint-image"
+                            >
+                        {% else %}
+                            <div class="no-image">
+                                No image
+                            </div>
+                        {% endif %}
+
+                        <div>
+
+                            <h2 class="category">
+                                {{ complaint.category }}
+                            </h2>
+
+                            <p class="description">
+                                {{ complaint.description }}
+                            </p>
+
+                            <div class="details">
+
+                                <span>
+                                    📅
+                                    {{ complaint.created_at|date:"d M Y, h:i A" }}
+                                </span>
+
+                                <span>
+                                    📍
+                                    {{ complaint.latitude }},
+                                    {{ complaint.longitude }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div style="margin-top: 22px; text-align: right;">
+                        <a
+                            href="{% url 'complaint_detail' complaint.id %}"
+                            class="view-details-btn"
+                        >
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h2>No Complaints Yet</h2>
+
+            <p>
+                You haven't submitted any civic complaints yet.
+            </p>
+
+            <a href="{% url 'report_issue' %}" class="report-btn">
+                Report an Issue
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

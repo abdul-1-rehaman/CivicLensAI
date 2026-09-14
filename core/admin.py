@@ -13,6 +13,8 @@ class ComplaintAdmin(admin.ModelAdmin):
         "created_at",
     )
 
+    list_editable = ("status",)
+
     list_filter = ("category", "status")
 
     search_fields = ("description", "category")

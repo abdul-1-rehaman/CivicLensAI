@@ -1,0 +1,1236 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CivicLens AI</title>
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(14, 92, 74, 0.22),
+                    transparent 35%
+                ),
+                #071A2B;
+
+            color: #F7F4EC;
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 480px;
+        }
+
+
+        /* =========================
+           BRAND
+        ========================= */
+
+        .brand {
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+        .brand-logo {
+            width: 54px;
+            height: 54px;
+
+            margin: 0 auto 12px;
+
+            border-radius: 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0E5C4A,
+                    #15745E
+                );
+
+            box-shadow:
+                0 15px 35px
+                rgba(14, 92, 74, 0.35);
+        }
+
+        .brand-logo i {
+            font-size: 25px;
+
+            color: white;
+        }
+
+        .brand-name {
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+        }
+
+        .brand-tagline {
+            margin-top: 4px;
+
+            font-size: 11px;
+
+            color: #8C98A4;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .login-card {
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            border-radius: 24px;
+
+            padding: 36px;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.30);
+        }
+
+        .login-card h1 {
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8C98A4;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .error-box {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            padding: 13px 14px;
+
+            margin-bottom: 20px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(220, 70, 70, 0.10);
+
+            border:
+                1px solid
+                rgba(220, 100, 100, 0.20);
+
+            color: #FFB4B4;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+        }
+
+        .error-box i {
+            margin-top: 1px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #DDE4E8;
+
+            letter-spacing: 0.3px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #6EAAA0;
+
+            font-size: 17px;
+
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+
+            height: 52px;
+
+            padding:
+                0 16px 0 45px;
+
+            border-radius: 13px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            background:
+                rgba(0, 0, 0, 0.18);
+
+            color: #F7F4EC;
+
+            outline: none;
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            font-size: 14px;
+
+            transition:
+                border 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .form-input::placeholder {
+            color: #64727D;
+        }
+
+        .form-input:focus {
+            border-color: #3A927D;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(14, 92, 74, 0.16);
+        }
+
+
+        /* =========================
+           PASSWORD
+        ========================= */
+
+        .password-toggle {
+            position: absolute;
+
+            right: 15px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: none;
+
+            color: #71818A;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            color: #A9C8C0;
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        .login-btn {
+            width: 100%;
+
+            height: 53px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #15745E,
+                    #0E5C4A
+                );
+
+            color: white;
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.2px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            box-shadow:
+                0 14px 32px
+                rgba(14, 92, 74, 0.28);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 18px 38px
+                rgba(14, 92, 74, 0.38);
+        }
+
+        .login-btn i {
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           SIGNUP
+        ========================= */
+
+        .signup-text {
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #8C98A4;
+
+            font-size: 13px;
+        }
+
+        .signup-text a {
+            color: #6EAAA0;
+
+            text-decoration: none;
+
+            font-weight: 700;
+        }
+
+        .signup-text a:hover {
+            color: #9ED4C7;
+        }
+
+
+        /* =========================
+           BACK HOME
+        ========================= */
+
+        .back-home {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 20px;
+
+            color: #687781;
+
+            text-decoration: none;
+
+            font-size: 12px;
+        }
+
+        .back-home:hover {
+            color: #AAB8BF;
+        }
+
+        /* =========================
+   ADMIN ACCESS
+========================= */
+
+.admin-access {
+    position: fixed;
+    top: 28px;
+    right: 35px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 17px;
+
+    border: 1px solid rgba(141, 227, 164, 0.35);
+    border-radius: 999px;
+
+    background: rgba(14, 92, 74, 0.12);
+
+    color: #8DE3A4;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+    z-index: 100;
+}
+
+.admin-access:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(141, 227, 164, 0.18);
+}
+
+
+/* =========================
+   ADMIN LOGIN PANEL
+========================= */
+
+.admin-panel {
+    position: fixed;
+    inset: 0;
+
+    background: #071A2B;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(100%);
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+
+    padding: 30px 20px;
+}
+
+.admin-panel.show {
+    transform: translateX(0);
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 38px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(141, 227, 164, 0.20);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35);
+
+    position: relative;
+}
+
+.admin-login-card h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+
+    color: #F7F4EC;
+}
+
+.admin-subtitle {
+    color: #8C98A4;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+}
+
+.admin-login-btn {
+    width: 100%;
+
+    height: 53px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #15745E,
+            #0E5C4A
+        );
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.admin-login-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 32px rgba(14, 92, 74, 0.30);
+}
+
+.admin-close {
+    position: absolute;
+
+    top: 18px;
+    right: 20px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: #8C98A4;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.admin-close:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+}
+
+
+/* ADMIN BACK LINK */
+
+.admin-back {
+    display: block;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #687781;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+}
+
+.admin-back:hover {
+    color: #8DE3A4;
+}
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 520px) {
+
+            .login-card {
+                padding: 27px 21px;
+            }
+
+            .login-card h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ADMIN ACCESS -->
+
+    <button
+        type="button"
+        class="admin-access"
+        onclick="openAdminPanel()"
+    >
+        <i class="bi bi-shield-lock-fill"></i>
+        Admin
+    </button>
+
+    <div class="login-wrapper">
+
+
+        <!-- =========================
+             BRAND
+        ========================= -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+            </div>
+
+            <div class="brand-name">
+                CivicLens AI
+            </div>
+
+            <div class="brand-tagline">
+                Detect. Route. Resolve.
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             LOGIN CARD
+        ========================= -->
+
+        <div class="login-card">
+
+            <h1>
+                Welcome Back
+            </h1>
+
+            <p class="subtitle">
+                Login to your CivicLens account and
+                stay connected with your civic reports.
+            </p>
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+                <div class="error-box">
+
+                    <i class="bi bi-exclamation-circle-fill"></i>
+
+                    <span>
+                        {{ error }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                method="POST"
+                action="{% url 'login' %}"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-phone input-icon"></i>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="form-input"
+                            placeholder="Enter 10-digit phone number"
+                            value="{{ phone|default:'' }}"
+                            maxlength="14"
+                            inputmode="numeric"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-input"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show password"
+                        >
+
+                            <i
+                                class="bi bi-eye"
+                                id="passwordIcon"
+                            ></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+
+                    Login
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- SIGNUP -->
+
+            <div class="signup-text">
+
+                Don't have an account?
+
+                <a href="{% url 'signup' %}">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <a
+            href="{% url 'home' %}"
+            class="back-home"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to CivicLens AI
+
+        </a>
+
+    </div>
+
+
+    <!-- PASSWORD TOGGLE -->
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const icon =
+                document.getElementById("passwordIcon");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                icon.classList.remove("bi-eye");
+
+                icon.classList.add("bi-eye-slash");
+
+            } else {
+
+                password.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+
+                icon.classList.add("bi-eye");
+
+            }
+
+        }
+
+    </script>
+
+    <!-- Password Changed Success Popup -->
+<div id="passwordSuccessPopup" class="success-popup-overlay">
+    <div class="success-popup">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>Password Changed!</h2>
+
+        <p>
+            Your password has been updated successfully.
+            Please log in again with your new password.
+        </p>
+
+        <button onclick="closePasswordPopup()">
+            Continue to Login
+        </button>
+
+    </div>
+</div>
+
+<style>
+    .success-popup-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 26, 43, 0.78);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .success-popup-overlay.show {
+        display: flex;
+        animation: fadeIn 0.25s ease;
+    }
+
+    .success-popup {
+        width: 90%;
+        max-width: 420px;
+        background: #071A2B;
+        border: 1px solid rgba(214, 179, 106, 0.45);
+        border-radius: 22px;
+        padding: 38px 32px;
+        text-align: center;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+        animation: popupIn 0.3s ease;
+    }
+
+    .success-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #0E5C4A;
+        border: 2px solid #8DE3A4;
+        color: #8DE3A4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .success-popup h2 {
+        margin: 0 0 10px;
+        color: #F7F4EC;
+        font-size: 25px;
+    }
+
+    .success-popup p {
+        margin: 0 0 28px;
+        color: #B8C3CC;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .success-popup button {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #8DE3A4;
+        border-radius: 999px;
+        background: #8DE3A4;
+        color: #071A2B;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .success-popup button:hover {
+        background: #A4EAAF;
+        border-color: #A4EAAF;
+        transform: translateY(-1px);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes popupIn {
+        from {
+            opacity: 0;
+            transform: scale(0.92) translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+</style>
+
+<script>
+    function closePasswordPopup() {
+        const popup = document.getElementById("passwordSuccessPopup");
+
+        if (popup) {
+            popup.classList.remove("show");
+        }
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        if (params.get("password_changed") === "1") {
+
+            const popup = document.getElementById(
+                "passwordSuccessPopup"
+            );
+
+            if (popup) {
+                popup.classList.add("show");
+            }
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+        }
+
+    });
+</script>
+
+<script>
+
+    function openAdminPanel() {
+
+        const panel =
+            document.getElementById("adminPanel");
+
+        if (panel) {
+            panel.classList.add("show");
+        }
+
+    }
+
+
+    function closeAdminPanel() {
+
+        const panel =
+            document.getElementById("adminPanel");
+
+        if (panel) {
+            panel.classList.remove("show");
+        }
+
+    }
+
+</script>
+
+<script>
+
+    function adminLogin() {
+
+        const username =
+            document.getElementById("adminUsername").value.trim();
+
+        const password =
+            document.getElementById("adminPassword").value;
+
+        if (!username || !password) {
+            alert("Please enter admin username and password.");
+            return;
+        }
+
+        if (username === "admin" && password === "admin123") {
+            window.location.href = "/admin/";
+        } else {
+            alert("Invalid admin username or password.");
+        }
+
+    }
+
+</script>
+
+<!-- =========================
+     ADMIN LOGIN PANEL
+========================= -->
+
+<div
+    id="adminPanel"
+    class="admin-panel"
+>
+
+    <div class="admin-login-card">
+
+        <button
+            type="button"
+            class="admin-close"
+            onclick="closeAdminPanel()"
+        >
+            ×
+        </button>
+
+        <div class="brand">
+
+            <div class="brand-logo">
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+            </div>
+
+            <div class="brand-name">
+                CivicLens AI
+            </div>
+
+            <div class="brand-tagline">
+                ADMIN PORTAL
+            </div>
+
+        </div>
+
+        <h1>
+            Admin Login
+        </h1>
+
+        <p class="admin-subtitle">
+            Sign in to manage complaints and monitor
+            CivicLens AI operations.
+        </p>
+
+
+        <form method="POST" action="{% url 'admin_login' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Admin Username
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="bi bi-person-badge input-icon"></i>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-input"
+                        placeholder="Enter admin username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Admin Password
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="bi bi-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-input"
+                        placeholder="Enter admin password"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="admin-login-btn"
+            >
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login as Admin
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+        
+
+        <div
+            class="admin-back"
+            onclick="closeAdminPanel()"
+        >
+            ← Back to User Login
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+
+</html>

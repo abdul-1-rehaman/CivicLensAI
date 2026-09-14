@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | CivicLens AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(14, 92, 74, 0.28),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #061522,
+                    #071A2B 55%,
+                    #04111d
+                );
+            color: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+        }
+
+        .signup-wrapper {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .brand h1 span {
+            color: #45b99b;
+        }
+
+        .brand p {
+            color: #8c98a4;
+            font-size: 14px;
+        }
+
+        .signup-card {
+            background: rgba(17, 38, 53, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.40),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .signup-card h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8c98a4;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #d9e1e7;
+            margin-bottom: 9px;
+        }
+
+        .field input {
+            width: 100%;
+            height: 54px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #0d1f2d;
+            color: #ffffff;
+            padding: 0 16px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        .field input:focus {
+            border-color: #2e9d7e;
+            box-shadow: 0 0 0 3px rgba(46, 157, 126, 0.12);
+        }
+
+        .field input::placeholder {
+            color: #71808d;
+        }
+
+        .otp-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .otp-row input {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 14px;
+            background: #0E5C4A;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: #157A61;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(14, 92, 74, 0.30);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+      /* =========================================
+   CIVICLENS OTP SECTION
+   ========================================= */
+
+        .otp-section {
+            display: none;
+            margin-top: 22px;
+            width: 100%;
+        }
+
+        .otp-section.show {
+            display: block !important;
+        }
+
+        .otp-title {
+            display: block;
+            margin-bottom: 9px;
+            color: #d9e1e7;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        /* OTP INPUT */
+
+        #otp {
+            width: 100% !important;
+            height: 54px !important;
+
+            display: block !important;
+
+            background: #0d1f2d !important;
+            background-color: #0d1f2d !important;
+
+            color: #ffffff !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 14px !important;
+
+            outline: none !important;
+
+            padding: 0 16px !important;
+
+            text-align: center !important;
+
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+
+            letter-spacing: 8px !important;
+
+            box-shadow: none !important;
+
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease !important;
+        }
+
+        #otp::placeholder {
+            color: #71808d !important;
+            opacity: 1 !important;
+            letter-spacing: 5px !important;
+        }
+
+        #otp:focus {
+            background: #0d1f2d !important;
+
+            border-color: #45b99b !important;
+
+            box-shadow:
+                0 0 0 3px rgba(69, 185, 155, 0.12) !important;
+        }
+
+
+        /* VERIFY BUTTON */
+
+        .verify-btn {
+            width: 100% !important;
+            height: 54px !important;
+
+            margin-top: 14px !important;
+
+            border: 1px solid rgba(101, 185, 159, 0.25) !important;
+            border-radius: 14px !important;
+
+            background: #0E5C4A !important;
+            background-image: none !important;
+
+            color: #ffffff !important;
+
+            font-size: 16px !important;
+            font-weight: 700 !important;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 30px rgba(14, 92, 74, 0.30) !important;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease !important;
+        }
+
+        .verify-btn:hover {
+            background: #157A61 !important;
+            background-image: none !important;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 34px rgba(14, 92, 74, 0.40) !important;
+        }
+
+        .verify-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            display: none;
+            margin-top: 15px;
+            padding: 13px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.info {
+            background: rgba(59, 130, 246, 0.10);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #9bc5ff;
+        }
+
+        .status.success {
+            background: rgba(34, 197, 94, 0.10);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            color: #86efac;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.30);
+            color: #fca5a5;
+        }
+
+        .error-box {
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.30);
+            color: #fca5a5;
+            font-size: 14px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #8c98a4;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #45b99b;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-link a:hover {
+            color: #6dd3b4;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #71808d;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-home:hover {
+            color: #45b99b;
+        }
+
+        .captcha-box {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .signup-card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .brand h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-wrapper">
+
+    <div class="brand">
+        <h1>CivicLens <span>AI</span></h1>
+        <p>Detect. Route. Resolve.</p>
+    </div>
+
+    <div class="signup-card">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">
+            Create your CivicLens account using phone verification.
+        </p>
+
+        {% if error %}
+            <div class="error-box">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" id="signupForm">
+
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="10-digit mobile number"
+                    maxlength="10"
+                    required
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="field">
+                <label for="confirm_password">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <!-- MSG91 access token returned after OTP verification -->
+            <input
+                type="hidden"
+                name="msg91_token"
+                id="msg91_token"
+            >
+
+
+            <button
+                type="button"
+                id="sendOtpBtn"
+                onclick="sendCivicLensOTP()"
+            >
+                Send OTP
+            </button>
+
+
+            <div
+                id="otpSection"
+                class="otp-section"
+            >
+
+                <div class="otp-title">
+                    Enter OTP
+                </div>
+
+                <input
+                    type="text"
+                    id="otp"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="••••"
+                    autocomplete="one-time-code"
+                >
+
+
+                <button
+                    type="button"
+                    class="verify-btn"
+                    id="verifyOtpBtn"
+                    onclick="verifyCivicLensOTP()"
+                >
+                    Verify OTP
+                </button>
+
+            </div>
+
+            <div
+                id="status"
+                class="status"
+            ></div>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+
+    <a
+        href="{% url 'home' %}"
+        class="back-home"
+    >
+        ← Back to CivicLens AI
+    </a>
+
+</div>
+
+
+<script>
+
+    /*
+    ============================================================
+    MSG91 CONFIGURATION
+    ============================================================
+    */
+
+    var configuration = {
+
+        widgetId: "3669646f5256363632383633",
+
+        /*
+        IMPORTANT:
+        Put your CURRENT MSG91 OTP Widget token here.
+
+        Do NOT put your MSG91 Auth Key here.
+        Do NOT share the token publicly.
+        */
+
+        tokenAuth: "567718TBYdMRSkA6a9b0894P1",
+
+        identifier: "",
+
+        exposeMethods: true,
+
+        success: function(data) {
+
+            console.log(
+                "MSG91 widget success:",
+                data
+            );
+
+        },
+
+        failure: function(error) {
+
+            console.error(
+                "MSG91 widget failure:",
+                error
+            );
+
+        }
+    };
+
+
+    /*
+    ============================================================
+    HELPER FUNCTIONS
+    ============================================================
+    */
+
+    function showStatus(message, type) {
+
+        const status =
+            document.getElementById("status");
+
+        status.textContent = message;
+
+        status.className =
+            "status show " + type;
+    }
+
+
+    function hideStatus() {
+
+        const status =
+            document.getElementById("status");
+
+        status.className = "status";
+        status.textContent = "";
+    }
+
+
+    /*
+    ============================================================
+    SEND OTP
+    ============================================================
+    */
+
+    function sendCivicLensOTP() {
+
+        hideStatus();
+
+        const phoneInput =
+            document.getElementById("phone");
+
+        let phone =
+            phoneInput.value
+                .trim()
+                .replace(/\s+/g, "")
+                .replace(/-/g, "");
+
+        if (phone.startsWith("+91")) {
+
+            phone =
+                phone.substring(3);
+
+        }
+
+        if (
+            !/^\d{10}$/.test(phone)
+        ) {
+
+            showStatus(
+                "Please enter a valid 10-digit mobile number.",
+                "error"
+            );
+
+            phoneInput.focus();
+
+            return;
+        }
+
+
+        if (
+            typeof window.sendOtp !== "function"
+        ) {
+
+            showStatus(
+                "MSG91 is still loading. Please wait a moment and try again.",
+                "error"
+            );
+
+            console.error(
+                "MSG91 sendOtp() is not available."
+            );
+
+            return;
+        }
+
+
+        const identifier =
+            "91" + phone;
+
+
+        const sendButton =
+            document.getElementById("sendOtpBtn");
+
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending OTP...";
+
+
+        console.log(
+            "Sending OTP to:",
+            identifier
+        );
+
+
+        window.sendOtp(
+
+            identifier,
+
+            function(data) {
+
+                console.log(
+                    "========== MSG91 OTP SENT =========="
+                );
+
+                console.log(data);
+
+
+                const otpSection =
+                    document.getElementById("otpSection");
+
+                otpSection.classList.add("show");
+                otpSection.style.display = "block";
+
+
+                const otpInput =
+                    document.getElementById("otp");
+
+                otpInput.value = "";
+                otpInput.focus();
+
+
+                showStatus(
+                    "OTP sent successfully. Please enter the 4-digit OTP.",
+                    "success"
+                );
+
+
+                sendButton.disabled = false;
+                sendButton.textContent = "Send OTP Again";
+
+            },
+
+            function(error) {
+
+                console.error(
+                    "========== MSG91 SEND ERROR =========="
+                );
+
+                console.error(error);
+
+
+                showStatus(
+                    "Unable to send OTP. Please try again.",
+                    "error"
+                );
+
+
+                sendButton.disabled = false;
+                sendButton.textContent = "Send OTP";
+
+            }
+        );
+    }
+
+
+    /*
+    ============================================================
+    VERIFY OTP
+    ============================================================
+    */
+
+    function verifyCivicLensOTP() {
+
+        hideStatus();
+
+        const otpInput =
+            document.getElementById("otp");
+
+        const otp =
+            otpInput.value.trim();
+
+
+        /*
+        Your MSG91 widget is configured for
+        a 4-digit OTP.
+        */
+
+        if (
+            !/^\d{4}$/.test(otp)
+        ) {
+
+            showStatus(
+                "Please enter the 4-digit OTP.",
+                "error"
+            );
+
+            otpInput.focus();
+
+            return;
+        }
+
+
+        if (
+            typeof window.verifyOtp !== "function"
+        ) {
+
+            showStatus(
+                "MSG91 verification is not ready. Please refresh the page and try again.",
+                "error"
+            );
+
+            console.error(
+                "MSG91 verifyOtp() is not available."
+            );
+
+            return;
+        }
+
+
+        const verifyButton =
+            document.getElementById("verifyOtpBtn");
+
+        verifyButton.disabled = true;
+        verifyButton.textContent = "Verifying...";
+
+
+        console.log(
+            "========== VERIFYING OTP =========="
+        );
+
+        console.log(
+            "OTP:",
+            otp
+        );
+
+
+        /*
+        IMPORTANT:
+
+        We intentionally DO NOT read or require reqId here.
+
+        The MSG91 Web SDK allows verifyOtp()
+        to be called without manually passing reqId.
+        */
+
+
+        window.verifyOtp(
+
+            otp,
+
+            function(data) {
+
+                console.log(
+                    "========== MSG91 OTP VERIFIED =========="
+                );
+
+                console.log(
+                    "MSG91 verification response:",
+                    data
+                );
+
+
+                /*
+                MSG91 returns an access token
+                after successful verification.
+                */
+
+                const token =
+                    data &&
+                    (
+                        data.message ||
+                        data.access_token ||
+                        data.accessToken ||
+                        data.token
+                    );
+
+
+                if (!token) {
+
+                    console.error(
+                        "MSG91 verification succeeded but no access token was returned."
+                    );
+
+                    showStatus(
+                        "OTP was verified, but MSG91 did not return an access token.",
+                        "error"
+                    );
+
+                    verifyButton.disabled = false;
+                    verifyButton.textContent = "Verify OTP";
+
+                    return;
+                }
+
+
+                /*
+                Store the access token in the hidden
+                Django form field.
+                */
+
+                document
+                    .getElementById("msg91_token")
+                    .value = token;
+
+
+                console.log(
+                    "MSG91 access token received."
+                );
+
+
+                showStatus(
+                    "Phone verified successfully. Creating your account...",
+                    "success"
+                );
+
+
+                /*
+                Submit the Django form.
+                */
+
+                document
+                    .getElementById("signupForm")
+                    .submit();
+
+            },
+
+            function(error) {
+
+                console.error(
+                    "========== MSG91 VERIFY ERROR =========="
+                );
+
+                console.error(
+                    error
+                );
+
+
+                showStatus(
+                    "Invalid OTP. Please check the code and try again.",
+                    "error"
+                );
+
+
+                otpInput.value = "";
+                otpInput.focus();
+
+
+                verifyButton.disabled = false;
+                verifyButton.textContent = "Verify OTP";
+
+            }
+
+        );
+
+    }
+
+
+    /*
+    ============================================================
+    ONLY ALLOW NUMBERS IN OTP FIELD
+    ============================================================
+    */
+
+    document
+        .getElementById("otp")
+        .addEventListener(
+            "input",
+            function() {
+
+                this.value =
+                    this.value
+                        .replace(/\D/g, "")
+                        .slice(0, 4);
+
+            }
+        );
+
+
+    /*
+    ============================================================
+    ONLY ALLOW NUMBERS IN PHONE FIELD
+    ============================================================
+    */
+
+    document
+        .getElementById("phone")
+        .addEventListener(
+            "input",
+            function() {
+
+                this.value =
+                    this.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+
+            }
+        );
+
+</script>
+
+
+<!-- MSG91 OTP SDK -->
+
+<script
+    type="text/javascript"
+    src="https://verify.msg91.com/otp-provider.js"
+    onload="initSendOTP(configuration)"
+></script>
+
+</body>
+</html>

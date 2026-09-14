@@ -1,0 +1,1054 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CivicLens AI</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(14, 92, 74, 0.20),
+                    transparent 35%
+                ),
+                #071A2B;
+
+            color: #F7F4EC;
+
+            font-family: "DM Sans", sans-serif;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .admin-navbar {
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 42px;
+
+            background: rgba(7, 26, 43, 0.94);
+
+            border-bottom:
+                1px solid rgba(141, 227, 164, 0.15);
+
+            backdrop-filter: blur(15px);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .admin-logo {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0E5C4A,
+                    #15745E
+                );
+
+            color: white;
+
+            font-size: 20px;
+        }
+
+
+        .admin-brand-text strong {
+            display: block;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 20px;
+        }
+
+
+        .admin-brand-text span {
+            display: block;
+
+            margin-top: 1px;
+
+            color: #8C98A4;
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+
+        .admin-user-info {
+            text-align: right;
+        }
+
+
+        .admin-user-info strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+
+        .admin-user-info span {
+            color: #8C98A4;
+
+            font-size: 11px;
+        }
+
+
+        .logout-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            height: 38px;
+
+            padding: 0 16px;
+
+            border-radius: 999px;
+
+            border: 1px solid rgba(141, 227, 164, 0.30);
+
+            background: transparent;
+
+            color: #8DE3A4;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.25s ease;
+        }
+
+
+        .logout-btn:hover {
+            background: #8DE3A4;
+
+            color: #071A2B;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .dashboard-container {
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 45px 35px 60px;
+        }
+
+
+        .dashboard-heading {
+            margin-bottom: 32px;
+        }
+
+
+        .dashboard-eyebrow {
+            color: #8DE3A4;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+
+        .dashboard-heading h1 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 38px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .dashboard-heading p {
+            color: #8C98A4;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .stat-card {
+            padding: 24px;
+
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.09);
+
+            border-radius: 20px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            border-color:
+                rgba(141, 227, 164, 0.25);
+        }
+
+
+        .stat-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(14, 92, 74, 0.30);
+
+            color: #8DE3A4;
+
+            font-size: 19px;
+        }
+
+
+        .stat-label {
+            color: #8C98A4;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .stat-number {
+            font-size: 30px;
+
+            font-weight: 800;
+
+            color: #F7F4EC;
+        }
+
+
+        /* =========================
+           COMPLAINT SECTION
+        ========================= */
+
+        .complaints-section {
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.09);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+        }
+
+
+        .section-header {
+            padding: 24px 27px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+
+        .section-header h2 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 22px;
+        }
+
+
+        .complaint-count {
+            padding: 7px 13px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(141, 227, 164, 0.10);
+
+            color: #8DE3A4;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+
+        th {
+            padding: 16px 20px;
+
+            text-align: left;
+
+            color: #8C98A4;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            font-weight: 700;
+
+            background:
+                rgba(7, 26, 43, 0.45);
+        }
+
+
+        td {
+            padding: 17px 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.055);
+
+            font-size: 12px;
+
+            color: #DDE4E8;
+
+            vertical-align: middle;
+        }
+
+
+        tr:hover td {
+            background:
+                rgba(141, 227, 164, 0.025);
+        }
+
+
+        .complaint-id {
+            color: #D6B36A;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        .issue-name {
+            font-weight: 700;
+
+            color: #F7F4EC;
+        }
+
+
+        .description {
+            max-width: 230px;
+
+            color: #8C98A4;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        .location {
+            color: #8C98A4;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-flex;
+
+            padding: 6px 11px;
+
+            border-radius: 999px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        .status-submitted {
+            background: rgba(214, 179, 106, 0.12);
+
+            color: #D6B36A;
+        }
+
+
+        .status-review {
+            background: rgba(100, 160, 220, 0.12);
+
+            color: #8CB8E0;
+        }
+
+
+        .status-progress {
+            background: rgba(14, 92, 74, 0.22);
+
+            color: #8DE3A4;
+        }
+
+
+        .status-resolved {
+            background: rgba(141, 227, 164, 0.12);
+
+            color: #8DE3A4;
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 65px 20px;
+        }
+
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(14, 92, 74, 0.20);
+
+            color: #8DE3A4;
+
+            font-size: 25px;
+        }
+
+
+        .empty-state h3 {
+            font-family: "Playfair Display", serif;
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty-state p {
+            color: #8C98A4;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .admin-navbar {
+                padding: 0 18px;
+            }
+
+            .admin-user-info {
+                display: none;
+            }
+
+            .dashboard-container {
+                padding: 30px 15px;
+            }
+
+            .dashboard-heading h1 {
+                font-size: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+       .status-select {
+    width: 135px;
+    height: 38px;
+    padding: 0 34px 0 14px;
+
+    background: #123044;
+    color: #F7F4EC;
+
+    border: 1px solid #2A5363;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    outline: none;
+
+    appearance: auto;
+}
+
+.status-select:hover {
+    border-color: #8DE3A4;
+}
+
+.status-select:focus {
+    border-color: #8DE3A4;
+    box-shadow: 0 0 0 3px rgba(141, 227, 164, 0.12);
+}
+
+.status-select option {
+    background: #123044;
+    color: #F7F4EC;
+} 
+
+.view-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 36px;
+    padding: 0 15px;
+
+    border-radius: 999px;
+
+    background: transparent;
+    border: 1px solid #8DE3A4;
+    color: #8DE3A4;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.view-details-btn:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+    transform: translateY(-1px);
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="admin-navbar">
+
+    <div class="admin-brand">
+
+        <div class="admin-logo">
+            <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div class="admin-brand-text">
+
+            <strong>CivicLens AI</strong>
+
+            <span>ADMIN CONTROL PANEL</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-user">
+
+        <div class="admin-user-info">
+
+            <strong>
+                {{ request.user.get_full_name|default:request.user.username }}
+            </strong>
+
+            <span>
+                Administrator
+            </span>
+
+        </div>
+
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout-btn"
+        >
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<main class="dashboard-container">
+
+
+    <div class="dashboard-heading">
+
+        <div class="dashboard-eyebrow">
+            CivicLens AI
+        </div>
+
+        <h1>
+            Admin Dashboard
+        </h1>
+
+        <p>
+            Monitor and manage civic complaints submitted by citizens.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         STATISTICS
+    ========================= -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Total Complaints
+                </span>
+
+                <div class="stat-icon">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ complaints|length }}
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Submitted
+                </span>
+
+                <div class="stat-icon">
+                    <i class="bi bi-send"></i>
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+
+                {{ submitted_count }}
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    In Progress
+                </span>
+
+                <div class="stat-icon">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+
+                {{ in_progress_count }}
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Resolved
+                </span>
+
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+
+                {{ resolved_count }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         COMPLAINTS
+    ========================= -->
+
+    <section class="complaints-section">
+
+
+        <div class="section-header">
+
+            <h2>
+                All Complaints
+            </h2>
+
+            <span class="complaint-count">
+                {{ complaints|length }} Records
+            </span>
+
+        </div>
+
+
+        {% if complaints %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Issue
+                        </th>
+
+                        <th>
+                            Description
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>
+
+                            <span class="complaint-id">
+                                {{ complaint.acknowledgement_id }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="issue-name">
+                                {{ complaint.category }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="description">
+                                {{ complaint.description }}
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="location">
+
+                                {{ complaint.latitude }}<br>
+                                {{ complaint.longitude }}
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <form method="POST" action="{% url 'admin_update_status' complaint.id %}">
+                                {% csrf_token %}
+
+                                <select
+                                    name="status"
+                                    onchange="this.form.submit()"
+                                    class="status-select"
+                                >
+                                    <option value="Submitted" {% if complaint.status == "Submitted" %}selected{% endif %}>
+                                        Submitted
+                                    </option>
+
+                                    <option value="Under Review" {% if complaint.status == "Under Review" %}selected{% endif %}>
+                                        Under Review
+                                    </option>
+
+                                    <option value="In Progress" {% if complaint.status == "In Progress" %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved" {% if complaint.status == "Resolved" %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+                                </select>
+
+                            </form>
+
+                        </td>
+
+
+                        <td>
+
+                            {{ complaint.created_at|date:"d M Y" }}
+
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'admin_complaint_detail' complaint.id %}"
+                                class="view-details-btn"
+                            >
+                                View Details →
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="bi bi-inbox"></i>
+            </div>
+
+            <h3>
+                No Complaints Yet
+            </h3>
+
+            <p>
+                Citizen complaints will appear here once they are submitted.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

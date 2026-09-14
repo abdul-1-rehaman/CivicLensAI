@@ -1,0 +1,312 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Submitted | CivicLens AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #071A2B;
+            color: #F7F4EC;
+        }
+
+        .acknowledgement-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(14, 92, 74, 0.35),
+                    transparent 40%
+                ),
+                #071A2B;
+        }
+
+        .acknowledgement-card {
+            width: 100%;
+            max-width: 700px;
+            padding: 55px 55px 50px;
+            text-align: center;
+
+            background: rgba(14, 35, 48, 0.96);
+
+            border: 1px solid rgba(141, 227, 164, 0.35);
+            border-radius: 28px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45),
+                0 0 35px rgba(14, 92, 74, 0.15);
+        }
+
+        /* Success icon */
+
+        .acknowledgement-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #8DE3A4;
+            color: #071A2B;
+
+            font-size: 48px;
+            font-weight: 800;
+
+            box-shadow:
+                0 0 0 8px rgba(141, 227, 164, 0.08),
+                0 12px 30px rgba(141, 227, 164, 0.18);
+        }
+
+        /* Heading */
+
+        .acknowledgement-card h1 {
+            margin: 0 0 12px;
+
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+
+            color: #F7F4EC;
+        }
+
+        .acknowledgement-message {
+            margin: 0 auto 35px;
+
+            font-size: 17px;
+            line-height: 1.6;
+
+            color: #B8C4CC;
+        }
+
+        /* Acknowledgement ID */
+
+        .acknowledgement-id-box {
+            padding: 25px 20px;
+
+            border-radius: 18px;
+
+            background: rgba(7, 26, 43, 0.75);
+
+            border: 1px solid rgba(214, 179, 106, 0.35);
+        }
+
+        .acknowledgement-id-box span {
+            display: block;
+
+            margin-bottom: 10px;
+
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            color: #8C98A4;
+        }
+
+        .acknowledgement-id-box strong {
+            display: block;
+
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            color: #D6B36A;
+        }
+
+        /* Note */
+
+        .acknowledgement-note {
+            margin: 25px auto 35px;
+
+            max-width: 540px;
+
+            font-size: 15px;
+            line-height: 1.6;
+
+            color: #AAB7C0;
+        }
+
+        /* Status / Category */
+
+        .acknowledgement-details {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+
+            margin-bottom: 38px;
+        }
+
+        .acknowledgement-details div {
+            min-width: 130px;
+        }
+
+        .acknowledgement-details span {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            color: #8C98A4;
+        }
+
+        .acknowledgement-details strong {
+            font-size: 17px;
+            font-weight: 800;
+
+            color: #8DE3A4;
+        }
+
+        /* Home button */
+
+        .acknowledgement-home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 190px;
+            height: 52px;
+
+            padding: 0 28px;
+
+            border-radius: 999px;
+
+            background: #8DE3A4;
+            color: #071A2B;
+
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            transition: 0.25s ease;
+        }
+
+        .acknowledgement-home-btn:hover {
+            background: #F7F4EC;
+            color: #071A2B;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(141, 227, 164, 0.18);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .acknowledgement-page {
+                padding: 20px 14px;
+            }
+
+            .acknowledgement-card {
+                padding: 40px 22px;
+                border-radius: 22px;
+            }
+
+            .acknowledgement-card h1 {
+                font-size: 32px;
+            }
+
+            .acknowledgement-message {
+                font-size: 15px;
+            }
+
+            .acknowledgement-id-box strong {
+                font-size: 25px;
+                letter-spacing: 1px;
+            }
+
+            .acknowledgement-details {
+                gap: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="acknowledgement-page">
+
+    <div class="acknowledgement-card">
+
+        <div class="acknowledgement-icon">
+            ✓
+        </div>
+
+        <h1>Complaint Submitted!</h1>
+
+        <p class="acknowledgement-message">
+            Your civic complaint has been successfully submitted.
+        </p>
+
+        <div class="acknowledgement-id-box">
+
+            <span>Acknowledgement ID</span>
+
+            <strong>
+                {{ complaint.acknowledgement_id }}
+            </strong>
+
+        </div>
+
+        <p class="acknowledgement-note">
+            Please save this acknowledgement ID to track
+            the status of your complaint later.
+        </p>
+
+        <div class="acknowledgement-details">
+
+            <div>
+                <span>Status</span>
+                <strong>{{ complaint.status }}</strong>
+            </div>
+
+            <div>
+                <span>Category</span>
+                <strong>{{ complaint.category }}</strong>
+            </div>
+
+        </div>
+
+        <a
+            href="/"
+            class="acknowledgement-home-btn"
+        >
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+
+</html>

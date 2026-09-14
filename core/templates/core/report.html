@@ -2,369 +2,2154 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Report Issue | CivicLens AI</title>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'core/style.css' %}">
-    
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CivicLens CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}?v=30"
+    >
+
+    <style>
+        /* =========================================================
+           CIVICLENS AI - REPORT PAGE
+           ========================================================= */
+
+        :root {
+            --cl-navy: #071A2B;
+            --cl-navy-2: #0B2238;
+            --cl-green: #0E5C4A;
+            --cl-green-light: #157A61;
+            --cl-gold: #D6B36A;
+            --cl-ivory: #F7F4EC;
+            --cl-slate: #8C98A4;
+            --cl-white: #ffffff;
+            --cl-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.nr-report-body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+            color: var(--cl-white);
+
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(14, 92, 74, 0.22),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(214, 179, 106, 0.08),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    135deg,
+                    #04121F 0%,
+                    #071A2B 48%,
+                    #061725 100%
+                );
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+           ========================================================= */
+
+        .cl-report-navbar {
+            position: sticky;
+            top: 18px;
+            z-index: 1000;
+
+            width: min(1180px, calc(100% - 32px));
+            margin: 18px auto 0;
+
+            background:
+                rgba(7, 26, 43, 0.82);
+
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 18px;
+
+            box-shadow:
+                0 18px 55px rgba(0, 0, 0, 0.28);
+        }
+
+        .cl-report-nav-inner {
+            min-height: 76px;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .cl-report-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .cl-report-logo {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--cl-green-light),
+                    var(--cl-green)
+                );
+
+            border: 1px solid rgba(255,255,255,0.14);
+
+            box-shadow:
+                0 8px 25px rgba(14, 92, 74, 0.35);
+
+            font-size: 20px;
+        }
+
+        .cl-report-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .cl-report-brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .cl-report-brand-tagline {
+            margin-top: 4px;
+
+            color: #9FAEB9;
+            font-size: 8px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cl-report-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cl-report-nav-links a {
+            padding: 10px 13px;
+
+            color: #B9C5CD;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            border-radius: 10px;
+
+            transition:
+                color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .cl-report-nav-links a:hover {
+            color: white;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .cl-report-nav-links a.active {
+            color: white;
+            background: rgba(14, 92, 74, 0.35);
+        }
+
+        .cl-report-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 11px 17px;
+
+            color: white !important;
+            background: var(--cl-green);
+
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 11px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .cl-report-home-btn:hover {
+            color: white;
+            background: var(--cl-green-light);
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================================
+           PAGE HERO
+           ========================================================= */
+
+        .cl-report-hero {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+
+            padding:
+                82px 0
+                45px;
+
+            text-align: center;
+        }
+
+        .cl-report-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 18px;
+
+            color: #B7D9CF;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .cl-report-eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--cl-gold);
+        }
+
+        .cl-report-eyebrow::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--cl-gold);
+        }
+
+        .cl-report-hero h1 {
+            margin: 0;
+
+            color: white;
+
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            line-height: 1.05;
+
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .cl-report-hero h1 span {
+            color: #65B99F;
+        }
+
+        .cl-report-hero p {
+            max-width: 650px;
+            margin: 22px auto 0;
+
+            color: #A8B6C0;
+
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           MAIN CONTENT
+           ========================================================= */
+
+        .cl-report-main {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto 90px;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.75fr);
+            gap: 24px;
+
+            align-items: start;
+        }
+
+
+        /* =========================================================
+           FORM CARD
+           ========================================================= */
+
+        .cl-report-card {
+            padding: 34px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(14, 92, 74, 0.13),
+                    rgba(7, 26, 43, 0.78)
+                );
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.25);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .cl-card-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            margin-bottom: 30px;
+        }
+
+        .cl-card-icon {
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                rgba(14, 92, 74, 0.25);
+
+            border: 1px solid rgba(101, 185, 159, 0.22);
+
+            color: #79CDB3;
+
+            font-size: 21px;
+        }
+
+        .cl-card-top h2 {
+            margin: 0;
+
+            color: white;
+
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        .cl-card-top p {
+            margin: 5px 0 0;
+
+            color: #8998A4;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           FORM GROUPS
+           ========================================================= */
+
+        .cl-form-group {
+            margin-bottom: 24px;
+        }
+
+        .cl-form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 9px;
+
+            color: #E7ECEF;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .cl-required {
+            color: #E1B86D;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           UPLOAD BOX
+           ========================================================= */
+
+        .cl-upload-box {
+            position: relative;
+
+            min-height: 150px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 22px;
+
+            border: 1px dashed rgba(101, 185, 159, 0.38);
+            border-radius: 16px;
+
+            background:
+                rgba(4, 18, 31, 0.48);
+
+            text-align: center;
+
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .cl-upload-box:hover {
+            border-color: rgba(101,185,159,0.75);
+            background: rgba(14,92,74,0.10);
+        }
+
+        .cl-upload-content {
+            pointer-events: none;
+        }
+
+        .cl-upload-icon {
+            width: 45px;
+            height: 45px;
+
+            margin: 0 auto 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: #74C9AD;
+            background: rgba(14,92,74,0.20);
+
+            font-size: 20px;
+        }
+
+        .cl-upload-title {
+            color: #E8EEEF;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .cl-upload-subtitle {
+            margin-top: 5px;
+
+            color: #7F909D;
+
+            font-size: 11px;
+        }
+
+        .cl-upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            opacity: 0;
+
+            cursor: pointer;
+        }
+
+        .cl-file-name {
+            display: block;
+
+            margin-top: 10px;
+
+            color: #74C9AD;
+
+            font-size: 11px;
+            text-align: center;
+        }
+
+
+        /* =========================================================
+           TEXTAREA
+           ========================================================= */
+
+        .cl-textarea {
+            width: 100%;
+            min-height: 140px;
+
+            padding: 15px;
+
+            color: white;
+
+            background:
+                rgba(4, 18, 31, 0.55);
+
+            border: 1px solid rgba(255,255,255,0.11);
+            border-radius: 14px;
+
+            outline: none;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+
+            resize: vertical;
+
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .cl-textarea::placeholder {
+            color: #687985;
+        }
+
+        .cl-textarea:focus {
+            border-color: rgba(101,185,159,0.60);
+
+            box-shadow:
+                0 0 0 3px rgba(14,92,74,0.16);
+        }
+
+
+        /* =========================================================
+           LOCATION
+           ========================================================= */
+
+        .cl-location-box {
+            overflow: hidden;
+
+            border: 1px solid rgba(255,255,255,0.11);
+            border-radius: 17px;
+
+            background:
+                rgba(4, 18, 31, 0.50);
+        }
+
+        #map {
+            width: 100%;
+            height: 310px;
+
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+        }
+
+        .cl-location-bottom {
+            min-height: 72px;
+
+            padding: 14px 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .cl-location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #8C9AA5;
+
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .cl-location-info i {
+            color: #70C6A9;
+            font-size: 17px;
+        }
+
+        .cl-location-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 11px 16px;
+
+            color: white;
+
+            background:
+                var(--cl-green);
+
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 10px;
+
+            font-family: "Inter", sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .cl-location-btn:hover {
+            background: var(--cl-green-light);
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================================
+           FORM BUTTONS
+           ========================================================= */
+
+        .cl-form-actions {
+            display: flex;
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+        .cl-submit-btn,
+        .cl-cancel-btn {
+            min-height: 50px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            border-radius: 12px;
+
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            font-weight: 750;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .cl-submit-btn {
+            flex: 1;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #15745E,
+                    #0E5C4A
+                );
+
+            border: 1px solid rgba(101,185,159,0.25);
+
+            box-shadow:
+                0 12px 30px rgba(14,92,74,0.20);
+        }
+
+        .cl-submit-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(
+                135deg,
+                #19826A,
+                #106A55
+            );
+        }
+
+        .cl-cancel-btn {
+            padding: 0 22px;
+
+            color: #B4C0C7;
+
+            background:
+                rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .cl-cancel-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.08);
+        }
+
+
+        /* =========================================================
+           SIDE CARD
+           ========================================================= */
+
+        .cl-how-card {
+            padding: 28px;
+
+            background:
+                rgba(247,244,236,0.97);
+
+            border-radius: 24px;
+
+            color: var(--cl-navy);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.22);
+        }
+
+        .cl-how-eyebrow {
+            margin-bottom: 9px;
+
+            color: var(--cl-green);
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cl-how-card h3 {
+            margin: 0;
+
+            font-size: 23px;
+            line-height: 1.15;
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+        }
+
+        .cl-how-card > p {
+            margin: 12px 0 25px;
+
+            color: #66727A;
+
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .cl-step {
+            position: relative;
+
+            display: flex;
+            gap: 14px;
+
+            padding-bottom: 23px;
+        }
+
+        .cl-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .cl-step-number {
+            position: relative;
+            z-index: 2;
+
+            width: 34px;
+            height: 34px;
+
+            flex: 0 0 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            color: white;
+            background: var(--cl-green);
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .cl-step:not(:last-child)::after {
+            content: "";
+
+            position: absolute;
+
+            left: 16px;
+            top: 34px;
+            bottom: 0;
+
+            width: 1px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(14,92,74,0.35),
+                    rgba(14,92,74,0.05)
+                );
+        }
+
+        .cl-step-content h4 {
+            margin: 1px 0 5px;
+
+            color: var(--cl-navy);
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .cl-step-content p {
+            margin: 0;
+
+            color: #748087;
+
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           TRUST STRIP
+           ========================================================= */
+
+        .cl-trust-strip {
+            width: min(1180px, calc(100% - 32px));
+
+            margin: 0 auto 70px;
+
+            padding: 20px 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+
+            border-top: 1px solid rgba(255,255,255,0.07);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .cl-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            color: #84939E;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cl-trust-item i {
+            color: var(--cl-gold);
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           POPUPS
+           ========================================================= */
+
+        .cl-popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(1, 9, 16, 0.78);
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+        }
+
+        .cl-popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cl-popup {
+            width: min(430px, 100%);
+
+            padding: 32px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0C253B,
+                    #071A2B
+                );
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+
+            text-align: center;
+
+            box-shadow:
+                0 35px 100px rgba(0,0,0,0.50);
+
+            transform: translateY(15px) scale(0.97);
+
+            transition:
+                transform 0.25s ease;
+        }
+
+        .cl-popup-overlay.show .cl-popup {
+            transform: translateY(0) scale(1);
+        }
+
+        .cl-popup-icon {
+            width: 58px;
+            height: 58px;
+
+            margin: 0 auto 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 17px;
+
+            color: #75C9AD;
+            background: rgba(14,92,74,0.22);
+
+            font-size: 24px;
+        }
+
+        .cl-popup h3 {
+            margin: 0;
+
+            color: white;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .cl-popup p {
+            margin: 10px 0 24px;
+
+            color: #8D9CA8;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .cl-popup-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cl-popup-buttons button {
+            flex: 1;
+
+            min-height: 44px;
+
+            border-radius: 10px;
+
+            font-family: "Inter", sans-serif;
+            font-size: 11px;
+            font-weight: 750;
+
+            cursor: pointer;
+        }
+
+        .cl-popup-cancel {
+            color: #B4C0C7;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .cl-popup-confirm {
+            color: white;
+            background: var(--cl-green);
+            border: 1px solid rgba(101,185,159,0.20);
+        }
+
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        .cl-report-footer {
+            padding: 35px 20px 45px;
+
+            text-align: center;
+
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .cl-report-footer-brand {
+            color: white;
+
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .cl-report-footer p {
+            margin: 8px 0 0;
+
+            color: #687985;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .cl-report-nav-links {
+                display: none;
+            }
+
+            .cl-report-main {
+                grid-template-columns: 1fr;
+            }
+
+            .cl-how-card {
+                order: 2;
+            }
+
+            .cl-report-card {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .cl-report-navbar {
+                top: 8px;
+                margin-top: 8px;
+            }
+
+            .cl-report-nav-inner {
+                min-height: 65px;
+                padding: 0 14px;
+            }
+
+            .cl-report-brand-tagline {
+                display: none;
+            }
+
+            .cl-report-home-btn {
+                padding: 9px 12px;
+            }
+
+            .cl-report-hero {
+                padding-top: 60px;
+                padding-bottom: 30px;
+            }
+
+            .cl-report-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cl-report-hero p {
+                font-size: 13px;
+            }
+
+            .cl-report-card {
+                padding: 22px;
+                border-radius: 19px;
+            }
+
+            .cl-location-bottom {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .cl-location-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cl-form-actions {
+                flex-direction: column;
+            }
+
+            .cl-cancel-btn {
+                width: 100%;
+            }
+
+            #map {
+                height: 260px;
+            }
+
+            .cl-trust-strip {
+                flex-direction: column;
+                gap: 14px;
+            }
+        }
+    </style>
+
 </head>
 
-<body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
+<body class="nr-report-body">
 
-            <a class="navbar-brand fw-bold" href="/">
-                🚀 CivicLens AI
+
+    <!-- =========================================================
+         NAVBAR
+         ========================================================= -->
+
+    <nav class="cl-report-navbar">
+
+        <div class="cl-report-nav-inner">
+
+            <a
+                href="/"
+                class="cl-report-brand"
+            >
+
+                <div class="cl-report-logo">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <div class="cl-report-brand-text">
+
+                    <span class="cl-report-brand-name">
+                        CivicLens AI
+                    </span>
+
+                    <span class="cl-report-brand-tagline">
+                        Detect. Route. Resolve.
+                    </span>
+
+                </div>
+
             </a>
 
-            <a href="/" class="btn btn-outline-light">
+
+            <div class="cl-report-nav-links">
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a
+                    href="{% url 'report_issue' %}"
+                    class="active"
+                >
+                    Report Issue
+                </a>
+
+                <a href="{% url 'track_complaint' %}">
+                    Track Complaint
+                </a>
+
+            </div>
+
+
+            <a
+                href="/"
+                class="cl-report-home-btn"
+            >
+                <i class="bi bi-arrow-left"></i>
                 Home
             </a>
 
         </div>
+
     </nav>
 
 
-    <!-- Report Section -->
-    <section class="container py-5">
 
-        <div class="row justify-content-center">
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
 
-            <div class="col-lg-8">
+    <section class="cl-report-hero">
 
-                <div class="report-card">
+        <div class="cl-report-eyebrow">
+            CIVIC REPORTING
+        </div>
 
-                    <h1 class="fw-bold text-center mb-2">
-                        Report a Civic Issue
-                    </h1>
+        <h1>
+            Report it.<br>
+            <span>Help Resolve it.</span>
+        </h1>
 
-                    <p class="text-center text-muted mb-4">
-                        Help make your city smarter by reporting civic problems.
+        <p>
+            Upload a photo, describe the civic issue and mark its
+            location. CivicLens AI helps identify the problem and
+            route it to the right civic department.
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================================
+         MAIN REPORT CONTENT
+         ========================================================= -->
+
+    <main class="cl-report-main">
+
+
+        <!-- =====================================================
+             REPORT FORM
+             ===================================================== -->
+
+        <section class="cl-report-card">
+
+            <div class="cl-card-top">
+
+                <div class="cl-card-icon">
+                    <i class="bi bi-camera-fill"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        Submit a Complaint
+                    </h2>
+
+                    <p>
+                        Give us the details and we'll take it from here.
                     </p>
-
-
-                    <!-- Image Upload -->
-
-                        <form method="POST" enctype="multipart/form-data">
-                            {% csrf_token %}
-
-                            <div class="mb-4">
-
-                        <label class="form-label fw-bold">
-                            📸 Upload Image
-                        </label>
-
-                        <input
-                            type="file"
-                            name="image"
-                            class="form-control"
-                            accept="image/*"
-                        >
-
-                        <small class="text-muted">
-                            Upload a clear image of the civic issue.
-                        </small>
-
-                    </div>
-
-
-                    <!-- Description -->
-                    <div class="mb-4">
-
-                        <label class="form-label fw-bold">
-                            📝 Description
-                        </label>
-
-                        <textarea
-                            name="description" 
-                            class="form-control"
-                            rows="4"
-                            placeholder="Describe the problem..."
-                        ></textarea>
-
-                    </div>
-
-
-                    <!-- Location -->
-                    <div class="mb-4">
-
-                        <label class="form-label fw-bold">
-                            📍 Location
-                        </label>
-
-                        <div class="location-box">
-
-                            <div id="map"></div>
-
-                            <div class="text-center mt-3">
-
-                                <button
-                                    type="button"
-                                    class="btn btn-primary"
-                                    onclick="getLocation()"
-                                >
-                                    📍 Use My Location
-                                </button>
-
-                            </div>
-
-                            <input type="hidden" name="latitude" id="latitude">
-
-                            <input type="hidden" name="longitude" id="longitude">
-
-                        </div>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Submit -->
-                    <div class="text-center">
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary btn-lg px-5 complaint-action-btn"
-                        >
-                             Submit Complaint
-                        </button>
-
-                        <a
-                            href="/"
-                            class="btn btn-primary btn-lg px-5 complaint-action-btn"
-                        >
-                            ✕ Cancel Complaint
-                        </a>
-
-
-                    </div>
-
-                </form>
 
                 </div>
 
             </div>
 
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- =================================================
+                     IMAGE
+                     ================================================= -->
+
+                <div class="cl-form-group">
+
+                    <div class="cl-form-label">
+
+                        <span>
+                            Issue Image
+                        </span>
+
+                        <span class="cl-required">
+                            Required
+                        </span>
+
+                    </div>
+
+
+                    <div class="cl-upload-box">
+
+                        <div class="cl-upload-content">
+
+                            <div class="cl-upload-icon">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <div class="cl-upload-title">
+                                Upload a clear photo of the issue
+                            </div>
+
+                            <div class="cl-upload-subtitle">
+                                JPG, PNG or WEBP • Image required for AI detection
+                            </div>
+
+                            <span
+                                id="cl-file-name"
+                                class="cl-file-name"
+                            ></span>
+
+                        </div>
+
+
+                        <input
+                            type="file"
+                            name="image"
+                            id="image"
+                            accept="image/*"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                     ================================================= -->
+
+                <div class="cl-form-group">
+
+                    <div class="cl-form-label">
+
+                        <span>
+                            Description
+                        </span>
+
+                        <span>
+                            Optional
+                        </span>
+
+                    </div>
+
+                    <textarea
+                        name="description"
+                        class="cl-textarea"
+                        placeholder="Describe what you noticed. For example: Large pothole near the main road causing difficulty for vehicles..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LOCATION
+                     ================================================= -->
+
+                <div class="cl-form-group">
+
+                    <div class="cl-form-label">
+
+                        <span>
+                            Location
+                        </span>
+
+                        <span class="cl-required">
+                            Required
+                        </span>
+
+                    </div>
+
+
+                    <div class="cl-location-box">
+
+                        <div id="map"></div>
+
+
+                        <div class="cl-location-bottom">
+
+                            <div class="cl-location-info">
+
+                                <i class="bi bi-pin-map-fill"></i>
+
+                                <span>
+                                    Use your current location or<br>
+                                    drag the marker to the exact spot.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="cl-location-btn"
+                                onclick="getLocation()"
+                            >
+
+                                <i class="bi bi-crosshair"></i>
+
+                                Use My Location
+
+                            </button>
+
+                        </div>
+
+
+                        <input
+                            type="hidden"
+                            name="latitude"
+                            id="latitude"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="longitude"
+                            id="longitude"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ACTIONS
+                     ================================================= -->
+
+                <div class="cl-form-actions">
+
+                    <button
+                        type="button"
+                        class="cl-submit-btn"
+                        onclick="showSubmitPopup()"
+                    >
+
+                        <i class="bi bi-send-fill"></i>
+
+                        Submit Complaint
+
+                    </button>
+
+
+                    <a
+                        href="/"
+                        class="cl-cancel-btn"
+                    >
+
+                        <i class="bi bi-x-lg"></i>
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             HOW IT WORKS
+             ===================================================== -->
+
+        <aside class="cl-how-card">
+
+            <div class="cl-how-eyebrow">
+                HOW IT WORKS
+            </div>
+
+            <h3>
+                From your report<br>
+                to civic action.
+            </h3>
+
+            <p>
+                Every report gives CivicLens AI the information
+                it needs to help the right department understand
+                and act on the issue.
+            </p>
+
+
+            <!-- STEP 1 -->
+
+            <div class="cl-step">
+
+                <div class="cl-step-number">
+                    01
+                </div>
+
+                <div class="cl-step-content">
+
+                    <h4>
+                        Upload a Photo
+                    </h4>
+
+                    <p>
+                        Show us the civic problem clearly through
+                        an image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="cl-step">
+
+                <div class="cl-step-number">
+                    02
+                </div>
+
+                <div class="cl-step-content">
+
+                    <h4>
+                        Add Location
+                    </h4>
+
+                    <p>
+                        Use GPS to mark exactly where the issue
+                        is located.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="cl-step">
+
+                <div class="cl-step-number">
+                    03
+                </div>
+
+                <div class="cl-step-content">
+
+                    <h4>
+                        AI Detects the Issue
+                    </h4>
+
+                    <p>
+                        CivicLens AI analyzes the submitted image
+                        and identifies the civic issue.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="cl-step">
+
+                <div class="cl-step-number">
+                    04
+                </div>
+
+                <div class="cl-step-content">
+
+                    <h4>
+                        Smart Routing
+                    </h4>
+
+                    <p>
+                        The complaint can be directed to the
+                        appropriate civic authority.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 5 -->
+
+            <div class="cl-step">
+
+                <div class="cl-step-number">
+                    05
+                </div>
+
+                <div class="cl-step-content">
+
+                    <h4>
+                        Track Progress
+                    </h4>
+
+                    <p>
+                        Use your acknowledgement ID to follow
+                        the complaint status.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         TRUST STRIP
+         ========================================================= -->
+
+    <section class="cl-trust-strip">
+
+        <div class="cl-trust-item">
+            <i class="bi bi-stars"></i>
+            AI-Powered Detection
+        </div>
+
+        <div class="cl-trust-item">
+            <i class="bi bi-geo-alt"></i>
+            GPS Location
+        </div>
+
+        <div class="cl-trust-item">
+            <i class="bi bi-diagram-3"></i>
+            Smart Routing
+        </div>
+
+        <div class="cl-trust-item">
+            <i class="bi bi-clipboard-check"></i>
+            Complaint Tracking
         </div>
 
     </section>
 
- <!-- Google Maps -->
-<script>
-let map;
-let marker = null;
-let AdvancedMarkerElement;
-
-async function initMap() {
-
-    const { Map } = await google.maps.importLibrary("maps");
-
-    const markerLibrary =
-        await google.maps.importLibrary("marker");
-
-    AdvancedMarkerElement =
-        markerLibrary.AdvancedMarkerElement;
-
-    // Create Google Map
-    map = new Map(document.getElementById("map"), {
-        center: {
-            lat: 20.5937,
-            lng: 78.9629
-        },
-        zoom: 5,
-        mapId: "DEMO_MAP_ID"
-    });
-}
 
 
-function getLocation() {
-    if (!navigator.geolocation) {
-        alert("Geolocation is not supported by your browser.");
-        return;
-    }
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
 
-    navigator.geolocation.getCurrentPosition(
-        function (position) {
+    <footer class="cl-report-footer">
 
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
+        <div class="cl-report-footer-brand">
+            CivicLens AI
+        </div>
 
-            document.getElementById("latitude").value = latitude;
-            document.getElementById("longitude").value = longitude;
+        <p>
+            Detect. Route. Resolve. &nbsp; • &nbsp;
+            Building a better Bengaluru together.
+        </p>
 
-            map.setCenter({
-                lat: latitude,
-                lng: longitude
-            });
+    </footer>
 
-            map.setZoom(17);
 
-            if (marker) {
-                marker.map = null;
-            }
 
-            marker = new AdvancedMarkerElement({
-                map: map,
-                position: {
-                    lat: latitude,
-                    lng: longitude
-                },
-                title: "Your Location",
-                gmpDraggable: true
-            });
+    <!-- =========================================================
+         VALIDATION POPUP
+         ========================================================= -->
 
-            marker.addListener("dragend", function () {
+    <div
+        id="validationPopup"
+        class="cl-popup-overlay"
+    >
 
-                const position = marker.position;
+        <div class="cl-popup">
 
-                const newLatitude =
-                    typeof position.lat === "function"
-                        ? position.lat()
-                        : position.lat;
+            <div class="cl-popup-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
 
-                const newLongitude =
-                    typeof position.lng === "function"
-                        ? position.lng()
-                        : position.lng;
+            <h3 id="validationTitle">
+                Something is missing
+            </h3>
 
-                document.getElementById("latitude").value =
-                    newLatitude;
+            <p id="validationMessage">
+                Please complete the required fields.
+            </p>
 
-                document.getElementById("longitude").value =
-                    newLongitude;
-            });
+            <div class="cl-popup-buttons">
 
-            console.log("Location successfully detected.");
-        },
+                <button
+                    type="button"
+                    class="cl-popup-confirm"
+                    onclick="closeValidationPopup()"
+                >
+                    OK
+                </button>
 
-        function (error) {
+            </div>
 
-            console.log("Geolocation error:", error);
+        </div>
 
-            if (error.code === 1) {
-                alert("Location permission was denied.");
-            } else if (error.code === 2) {
-                alert("Your location could not be determined.");
-            } else if (error.code === 3) {
-                alert("Location request timed out.");
-            } else {
-                alert("Unable to get your location.");
-            }
-        },
+    </div>
 
-        {
-            enableHighAccuracy: true,
-            timeout: 30000,
-            maximumAge: 0
+
+
+    <!-- =========================================================
+         SUBMIT CONFIRMATION POPUP
+         ========================================================= -->
+
+    <div
+        id="submitPopup"
+        class="cl-popup-overlay"
+    >
+
+        <div class="cl-popup">
+
+            <div class="cl-popup-icon">
+                <i class="bi bi-send-check"></i>
+            </div>
+
+            <h3>
+                Submit Complaint?
+            </h3>
+
+            <p>
+                Are you sure you want to submit this complaint?
+            </p>
+
+            <div class="cl-popup-buttons">
+
+                <button
+                    type="button"
+                    class="cl-popup-cancel"
+                    onclick="closeSubmitPopup()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="cl-popup-confirm"
+                    onclick="confirmSubmit()"
+                >
+                    Submit
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         GOOGLE MAPS
+         ========================================================= -->
+
+    <script>
+
+        let map;
+        let marker = null;
+        let AdvancedMarkerElement;
+
+
+        async function initMap() {
+
+            const { Map } =
+                await google.maps.importLibrary("maps");
+
+
+            const markerLibrary =
+                await google.maps.importLibrary("marker");
+
+
+            AdvancedMarkerElement =
+                markerLibrary.AdvancedMarkerElement;
+
+
+            map = new Map(
+                document.getElementById("map"),
+                {
+                    center: {
+                        lat: 12.9716,
+                        lng: 77.5946
+                    },
+
+                    zoom: 12,
+
+                    mapId: "DEMO_MAP_ID"
+                }
+            );
         }
-    );
-}function getLocation() {
-    if (!navigator.geolocation) {
-        alert("Geolocation is not supported by your browser.");
-        return;
-    }
 
-    navigator.geolocation.getCurrentPosition(
-        function (position) {
 
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
 
-            document.getElementById("latitude").value = latitude;
-            document.getElementById("longitude").value = longitude;
+        function getLocation() {
 
-            map.setCenter({
-                lat: latitude,
-                lng: longitude
-            });
+            if (!navigator.geolocation) {
 
-            map.setZoom(17);
+                alert(
+                    "Geolocation is not supported by your browser."
+                );
 
-            if (marker) {
-                marker.map = null;
+                return;
             }
 
-            marker = new AdvancedMarkerElement({
-                map: map,
-                position: {
-                    lat: latitude,
-                    lng: longitude
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+
+                    document.getElementById(
+                        "latitude"
+                    ).value = latitude;
+
+
+                    document.getElementById(
+                        "longitude"
+                    ).value = longitude;
+
+
+                    map.setCenter({
+                        lat: latitude,
+                        lng: longitude
+                    });
+
+
+                    map.setZoom(17);
+
+
+                    if (marker) {
+
+                        marker.map = null;
+                    }
+
+
+                    marker =
+                        new AdvancedMarkerElement({
+
+                            map: map,
+
+                            position: {
+                                lat: latitude,
+                                lng: longitude
+                            },
+
+                            title: "Your Location",
+
+                            gmpDraggable: true
+
+                        });
+
+
+                    marker.addListener(
+                        "dragend",
+                        function () {
+
+                            const position =
+                                marker.position;
+
+
+                            const newLatitude =
+                                typeof position.lat === "function"
+                                    ? position.lat()
+                                    : position.lat;
+
+
+                            const newLongitude =
+                                typeof position.lng === "function"
+                                    ? position.lng()
+                                    : position.lng;
+
+
+                            document.getElementById(
+                                "latitude"
+                            ).value = newLatitude;
+
+
+                            document.getElementById(
+                                "longitude"
+                            ).value = newLongitude;
+
+                        }
+                    );
+
+
+                    console.log(
+                        "Location successfully detected."
+                    );
+
                 },
-                title: "Your Location",
-                gmpDraggable: true
-            });
 
-            marker.addListener("dragend", function () {
 
-                const position = marker.position;
+                function (error) {
 
-                const newLatitude =
-                    typeof position.lat === "function"
-                        ? position.lat()
-                        : position.lat;
+                    console.log(
+                        "Geolocation error:",
+                        error
+                    );
 
-                const newLongitude =
-                    typeof position.lng === "function"
-                        ? position.lng()
-                        : position.lng;
 
-                document.getElementById("latitude").value =
-                    newLatitude;
+                    if (error.code === 1) {
 
-                document.getElementById("longitude").value =
-                    newLongitude;
-            });
+                        alert(
+                            "Location permission was denied."
+                        );
 
-            console.log("Location successfully detected.");
-        },
+                    } else if (error.code === 2) {
 
-        function (error) {
+                        alert(
+                            "Your location could not be determined."
+                        );
 
-            console.log("Geolocation error:", error);
+                    } else if (error.code === 3) {
 
-            if (error.code === 1) {
-                alert("Location permission was denied.");
-            } else if (error.code === 2) {
-                alert("Your location could not be determined.");
-            } else if (error.code === 3) {
-                alert("Location request timed out.");
-            } else {
-                alert("Unable to get your location.");
-            }
-        },
+                        alert(
+                            "Location request timed out."
+                        );
 
-        {
-            enableHighAccuracy: true,
-            timeout: 30000,
-            maximumAge: 0
+                    } else {
+
+                        alert(
+                            "Unable to get your location."
+                        );
+                    }
+
+                },
+
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 30000,
+                    maximumAge: 0
+                }
+
+            );
         }
-    );
-}
-</script>
 
 
-<!-- Google Maps API -->
-<script src="{% static 'core/config.js' %}"></script>
 
-<script>
-    const googleMapsScript = document.createElement("script");
+        /* =========================================================
+           SUBMIT POPUP
+           ========================================================= */
 
-    googleMapsScript.src =
-        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&loading=async&callback=initMap`;
+        function showSubmitPopup() {
 
-    googleMapsScript.async = true;
-    googleMapsScript.defer = true;
+            const popup =
+                document.getElementById(
+                    "submitPopup"
+                );
 
-    document.head.appendChild(googleMapsScript);
-</script>
+            popup.classList.add("show");
+        }
+
+
+        function closeSubmitPopup() {
+
+            const popup =
+                document.getElementById(
+                    "submitPopup"
+                );
+
+            popup.classList.remove("show");
+        }
+
+
+
+        /* =========================================================
+           VALIDATION POPUP
+           ========================================================= */
+
+        function showValidationPopup(
+            title,
+            message
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "validationPopup"
+                );
+
+
+            document.getElementById(
+                "validationTitle"
+            ).textContent = title;
+
+
+            document.getElementById(
+                "validationMessage"
+            ).textContent = message;
+
+
+            popup.classList.add("show");
+        }
+
+
+        function closeValidationPopup() {
+
+            const popup =
+                document.getElementById(
+                    "validationPopup"
+                );
+
+            popup.classList.remove("show");
+        }
+
+
+
+        /* =========================================================
+           CONFIRM SUBMIT
+           ========================================================= */
+
+        function confirmSubmit() {
+
+            const popup =
+                document.getElementById(
+                    "submitPopup"
+                );
+
+
+            const latitude =
+                document.getElementById(
+                    "latitude"
+                ).value;
+
+
+            const longitude =
+                document.getElementById(
+                    "longitude"
+                ).value;
+
+
+            const image =
+                document.querySelector(
+                    'input[name="image"]'
+                );
+
+
+            /* Check image */
+
+            if (!image.files.length) {
+
+                popup.classList.remove("show");
+
+
+                showValidationPopup(
+                    "Image Required",
+                    "Please upload an image of the civic issue before submitting."
+                );
+
+
+                return;
+            }
+
+
+            /* Check location */
+
+            if (!latitude || !longitude) {
+
+                popup.classList.remove("show");
+
+
+                showValidationPopup(
+                    "Location Required",
+                    "Please select your location before submitting the complaint."
+                );
+
+
+                return;
+            }
+
+
+            /* Everything is valid */
+
+            popup.classList.remove("show");
+
+
+            document.querySelector(
+                "form"
+            ).submit();
+
+        }
+
+
+
+        /* =========================================================
+           IMAGE FILE NAME
+           ========================================================= */
+
+        document
+            .getElementById("image")
+            .addEventListener(
+                "change",
+                function () {
+
+                    const fileName =
+                        document.getElementById(
+                            "cl-file-name"
+                        );
+
+
+                    if (this.files.length) {
+
+                        fileName.textContent =
+                            "Selected: " +
+                            this.files[0].name;
+
+                    } else {
+
+                        fileName.textContent = "";
+                    }
+
+                }
+            );
+
+    </script>
+
+
+
+    <!-- =========================================================
+         GOOGLE MAPS API
+         ========================================================= -->
+
+    <script src="{% static 'core/config.js' %}"></script>
+
+    <script>
+
+        const googleMapsScript =
+            document.createElement("script");
+
+
+        googleMapsScript.src =
+            `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&loading=async&callback=initMap`;
+
+
+        googleMapsScript.async = true;
+        googleMapsScript.defer = true;
+
+
+        document.head.appendChild(
+            googleMapsScript
+        );
+
+    </script>
+
 
 </body>
+
 </html>
