@@ -39,3 +39,6 @@ runs/
 # Large generated files
 *.pt
 *.onnx
+
+# Large dataset archives
+ai/dataset_sources/*.zip
