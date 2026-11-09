@@ -24,3 +24,18 @@ core/static/core/config.js
 .DS_Store
 Thumbs.db
 complaints/
+
+# Additional virtual environments
+cnn_env/
+yolo_env/
+cvat/
+
+# AI training outputs
+runs/
+
+# Python cache
+**/__pycache__/
+
+# Large generated files
+*.pt
+*.onnx

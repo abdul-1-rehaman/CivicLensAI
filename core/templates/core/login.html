@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | CivicLens AI</title>
+    <title>Login | CivicResolve AI</title>
 
     <!-- Bootstrap Icons -->
     <link
@@ -691,7 +691,7 @@
             </div>
 
             <div class="brand-name">
-                CivicLens AI
+                CivicResolve AI
             </div>
 
             <div class="brand-tagline">
@@ -811,6 +811,14 @@
 
                 </div>
 
+                
+                <div class="forgot-password-row">
+                    <a href="{% url 'forgot_password' %}" class="forgot-password-link">
+                        Forgot Password?
+                    </a>
+                </div>
+
+
 
                 <!-- LOGIN -->
 
@@ -854,7 +862,7 @@
 
             <i class="bi bi-arrow-left"></i>
 
-            Back to CivicLens AI
+            Back to CivicResolve AI
 
         </a>
 
@@ -993,6 +1001,29 @@
         transform: translateY(-1px);
     }
 
+    
+    .forgot-password-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -8px;
+        margin-bottom: 20px;
+    }
+
+    .forgot-password-link {
+        color: #8DE3A4;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.25s ease;
+    }
+
+    .forgot-password-link:hover {
+        color: #F7F4EC;
+        text-decoration: underline;
+    }
+
+
+
     @keyframes fadeIn {
         from {
             opacity: 0;
@@ -1014,6 +1045,8 @@
             transform: scale(1) translateY(0);
         }
     }
+
+
 </style>
 
 <script>
@@ -1137,7 +1170,7 @@
             </div>
 
             <div class="brand-name">
-                CivicLens AI
+                CivicResolve AI
             </div>
 
             <div class="brand-tagline">
@@ -1152,7 +1185,7 @@
 
         <p class="admin-subtitle">
             Sign in to manage complaints and monitor
-            CivicLens AI operations.
+            CivicResolve AI operations.
         </p>
 
 

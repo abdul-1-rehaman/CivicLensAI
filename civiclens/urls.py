@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from core import views
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
@@ -31,6 +32,7 @@ from core.views import (
     change_phone,
     check_phone_available,
     change_password,
+    forgot_password,
     my_complaints,
     complaint_detail,
     account_settings,
@@ -38,10 +40,26 @@ from core.views import (
     admin_dashboard,
     admin_update_status,
     admin_complaint_detail,
+    submit_feedback,
+    delete_feedback,
+    edit_complaint,
+    delete_complaint,
+    admin_departments,
+    admin_assign_department,
+    admin_citizens,
+    admin_citizen_complaints,
+    admin_live_map,
+    citizen_notifications,
+    
 
 )
 
 urlpatterns = [
+    path(
+        "admin/live-map/",
+        views.admin_live_map,
+        name="admin_live_map",
+    ),
     path('admin/', admin.site.urls),
     path('', home, name='home'),
     path('report/', report_issue, name='report_issue'),
@@ -83,7 +101,59 @@ urlpatterns = [
     admin_complaint_detail,
     name='admin_complaint_detail'
     ),
+    path(
+    'submit-feedback/',
+    submit_feedback,
+    name='submit_feedback'
+    ),
+    path(
+    'delete-feedback/<int:feedback_id>/',
+    delete_feedback,
+    name='delete_feedback'
+    ),
 
+   path(
+    "complaint/<int:complaint_id>/edit/",
+    edit_complaint,
+    name="edit_complaint"
+    ),
+
+    path(
+        "complaint/<int:complaint_id>/delete/",
+        delete_complaint,
+        name="delete_complaint"
+    ),
+    path(
+    "forgot-password/",
+    forgot_password,
+    name="forgot_password"
+    ),
+    path(
+    'admin-departments/',
+    admin_departments,
+    name='admin_departments'
+    ),
+    path(
+    "admin-assign-department/<int:complaint_id>/",
+    admin_assign_department,
+    name="admin_assign_department",
+    ),
+    path(
+        "admin-citizens/",
+        admin_citizens,
+        name="admin_citizens",
+    ),
+    path(
+    "admin-citizen/<int:user_id>/complaints/",
+    admin_citizen_complaints,
+    name="admin_citizen_complaints",
+    ),
+    path(
+    "my-notifications/",
+    citizen_notifications,
+    name="citizen_notifications",
+    ),
+    
 
 
 ]

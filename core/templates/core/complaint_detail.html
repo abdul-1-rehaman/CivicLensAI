@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Complaint Details | CivicLens AI</title>
+    <title>Complaint Details | CivicResolve AI</title>
 
     <style>
         * {
@@ -27,6 +27,9 @@
         }
 
         .back-link {
+            position: fixed;
+            top: 35px;
+            left: 38px;
             display: inline-block;
             margin-bottom: 25px;
             color: #8DE3A4;
@@ -268,6 +271,213 @@
                 padding-bottom: 8px;
             }
         }
+
+        .edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 46px;
+    padding: 0 22px;
+
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.edit-btn {
+    background: transparent;
+    color: #8DE3A4;
+    border: 1px solid #8DE3A4;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+    transform: translateY(-2px);
+}
+
+.delete-form {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #ff8b8b;
+    border: 1px solid rgba(255, 139, 139, 0.6);
+}
+
+.delete-btn:hover {
+    background: #ff8b8b;
+    color: #071A2B;
+    transform: translateY(-2px);
+}
+
+/* ============================= */
+/* DELETE CONFIRMATION POPUP */
+/* ============================= */
+
+.delete-popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding-top: 35px;
+
+    background: rgba(2, 12, 20, 0.28);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    z-index: 99999;
+}
+
+.delete-popup {
+    width: 420px;
+    min-height: 125px;
+    box-sizing: border-box;
+
+    padding: 20px 24px;
+
+    position: relative;
+
+    background: rgba(7, 26, 43, 0.62);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    animation: deletePopupIn 0.25s ease;
+}
+
+.delete-popup-icon {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 139, 139, 0.10);
+
+    border: 1px solid #ff8b8b;
+
+    color: #ff8b8b;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.delete-popup-content {
+    margin-left: 58px;
+    padding-right: 5px;
+}
+
+.delete-popup-content h3 {
+    margin: 0 0 5px;
+
+    color: #F7F4EC;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.delete-popup-content p {
+    margin: 0;
+
+    color: #A9B8C4;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.delete-popup-actions {
+    margin-top: 14px;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.delete-popup-actions button {
+    height: 36px;
+
+    padding: 0 18px;
+
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.delete-cancel-btn {
+    background: transparent;
+
+    color: #8DE3A4;
+
+    border: 1px solid #8DE3A4;
+}
+
+.delete-cancel-btn:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+}
+
+.delete-confirm-btn {
+    background: #ff8b8b;
+
+    color: #071A2B;
+
+    border: 1px solid #ff8b8b;
+}
+
+.delete-confirm-btn:hover {
+    background: #ff7070;
+
+    transform: translateY(-1px);
+}
+
+@keyframes deletePopupIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
     </style>
 </head>
 
@@ -429,6 +639,26 @@
     <div class="bottom-actions">
 
         <a
+            href="{% url 'edit_complaint' complaint.id %}"
+            class="edit-btn"
+        >
+            ✎ Edit Complaint
+        </a>
+
+        <form
+            method="POST"
+            action="{% url 'delete_complaint' complaint.id %}"
+            class="delete-form"
+            id="deleteComplaintForm"
+        >
+            {% csrf_token %}
+
+            <button type="submit" class="delete-btn">
+                🗑 Delete Complaint
+            </button>
+        </form>
+
+        <a
             href="{% url 'my_complaints' %}"
             class="back-btn"
         >
@@ -436,8 +666,114 @@
         </a>
 
     </div>
+</div>
+
+<!-- Delete Confirmation Popup -->
+<div id="deletePopup" class="delete-popup-overlay">
+
+    <div class="delete-popup">
+
+        <div class="delete-popup-icon">
+            !
+        </div>
+
+        <div class="delete-popup-content">
+            <h3>Delete Complaint?</h3>
+            <p>This complaint will be permanently deleted.</p>
+        </div>
+
+        <div class="delete-popup-actions">
+
+            <button
+                type="button"
+                class="delete-cancel-btn"
+                id="cancelDelete"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="delete-confirm-btn"
+                id="confirmDelete"
+            >
+                Delete
+            </button>
+
+        </div>
+
+    </div>
 
 </div>
 
 </body>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const deleteForm =
+        document.getElementById("deleteComplaintForm");
+
+    const deletePopup =
+        document.getElementById("deletePopup");
+
+    const cancelDelete =
+        document.getElementById("cancelDelete");
+
+    const confirmDelete =
+        document.getElementById("confirmDelete");
+
+
+    if (!deleteForm || !deletePopup) {
+        return;
+    }
+
+
+    /* Open our custom popup */
+
+    deleteForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        deletePopup.style.display = "flex";
+
+    });
+
+
+    /* Cancel */
+
+    cancelDelete.addEventListener("click", function () {
+
+        deletePopup.style.display = "none";
+
+    });
+
+
+    /* Confirm */
+
+    confirmDelete.addEventListener("click", function () {
+
+        deletePopup.style.display = "none";
+
+        deleteForm.submit();
+
+    });
+
+
+    /* Close when clicking outside */
+
+    deletePopup.addEventListener("click", function (event) {
+
+        if (event.target === deletePopup) {
+
+            deletePopup.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
 </html>

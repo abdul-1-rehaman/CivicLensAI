@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Complaints | CivicLens AI</title>
+    <title>My Complaints | CivicResolve AI</title>
 
     <style>
         * {
@@ -26,20 +26,29 @@
             margin: auto;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #8DE3A4;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
+       .top-home-link {
+            position: absolute;
+            top: 35px;
+            left: 48px;
+            z-index: 1000;
         }
 
-        .back-link:hover {
-            color: #A4EAAF;
+        .top-home-link a {
+            color: #8DE3A4;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            transition: all 0.25s ease;
+        }
+
+        .top-home-link a:hover {
+            color: #F7F4EC;
+            transform: translateX(3px);
         }
 
         .page-header {
+            padding-top: 40px;
             margin-bottom: 30px;
         }
 
@@ -251,14 +260,16 @@
 
 <div class="container">
 
-    <a href="{% url 'home' %}" class="back-link">
-        ← Back to Home
-    </a>
+    <div class="top-home-link">
+        <a href="{% url 'home' %}">
+            ← Back to Home
+        </a>
+    </div>
 
     <div class="page-header">
         <h1>My Complaints</h1>
         <p>
-            Track the civic issues you have reported through CivicLens AI.
+            Track the civic issues you have reported through CivicResolve AI.
         </p>
     </div>
 

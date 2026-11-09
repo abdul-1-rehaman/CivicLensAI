@@ -2429,206 +2429,6 @@ form .text-center .btn-outline-light:hover {
     }
 }
 
-/* ==========================================
-   REPORT BUTTON HOVER - FINAL
-   ========================================== */
-
-/* ==========================================
-   SUBMIT COMPLAINT BUTTON
-   ========================================== */
-
-button[type="submit"] {
-    background: linear-gradient(
-        135deg,
-        #2563EB,
-        #7C3AED
-    ) !important;
-
-    border: none !important;
-
-    color: white !important;
-
-    border-radius: 12px !important;
-
-    padding: 13px 30px !important;
-
-    font-family: 'Poppins', sans-serif !important;
-
-    font-weight: 600 !important;
-
-    cursor: pointer !important;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        background 0.3s ease !important;
-
-    box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.30) !important;
-}
-
-
-/* HOVER */
-button[type="submit"]:hover {
-    background: linear-gradient(
-        135deg,
-        #3B82F6,
-        #8B5CF6
-    ) !important;
-
-    color: white !important;
-
-    transform: translateY(-5px) !important;
-
-    box-shadow:
-        0 15px 35px rgba(99, 102, 241, 0.55),
-        0 0 25px rgba(59, 130, 246, 0.35) !important;
-}
-
-
-/* CLICK */
-button[type="submit"]:active {
-    transform: translateY(-1px) scale(0.98) !important;
-}/* ==========================================
-   SUBMIT COMPLAINT BUTTON
-   ========================================== */
-
-button[type="submit"] {
-    background: linear-gradient(
-        135deg,
-        #2563EB,
-        #7C3AED
-    ) !important;
-
-    border: none !important;
-
-    color: white !important;
-
-    border-radius: 12px !important;
-
-    padding: 13px 30px !important;
-
-    font-family: 'Poppins', sans-serif !important;
-
-    font-weight: 600 !important;
-
-    cursor: pointer !important;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        background 0.3s ease !important;
-
-    box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.30) !important;
-}
-
-
-/* HOVER */
-button[type="submit"]:hover {
-    background: linear-gradient(
-        135deg,
-        #3B82F6,
-        #8B5CF6
-    ) !important;
-
-    color: white !important;
-
-    transform: translateY(-5px) !important;
-
-    box-shadow:
-        0 15px 35px rgba(99, 102, 241, 0.55),
-        0 0 25px rgba(59, 130, 246, 0.35) !important;
-}
-
-
-/* CLICK */
-button[type="submit"]:active {
-    transform: translateY(-1px) scale(0.98) !important;
-}
-
-/* CANCEL BUTTON */
-.btn.btn-outline-light.btn-lg.px-5 {
-    background: rgba(5, 20, 45, 0.45) !important;
-
-    border: 1px solid rgba(148, 163, 184, 0.45) !important;
-
-    color: #ffffff !important;
-
-    border-radius: 12px !important;
-
-    transition: all 0.3s ease !important;
-}
-
-.btn.btn-outline-light.btn-lg.px-5:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
-
-    border-color: #60A5FA !important;
-
-    color: #ffffff !important;
-
-    transform: translateY(-5px) !important;
-
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.35),
-        0 0 22px rgba(96, 165, 250, 0.35) !important;
-}
-
-
-/* CLICK */
-.btn.btn-primary.btn-lg.px-5.me-3:active,
-.btn.btn-outline-light.btn-lg.px-5:active {
-    transform: translateY(-1px) scale(0.98) !important;
-}
-
-/* Complaint Action Buttons */
-form .text-center .complaint-action-btn {
-    background: linear-gradient(
-        135deg,
-        #2563EB,
-        #7C3AED
-    ) !important;
-
-    border: none !important;
-    color: white !important;
-    border-radius: 12px !important;
-    padding: 13px 30px !important;
-
-    font-family: 'Poppins', sans-serif !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-
-    box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.30) !important;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        background 0.3s ease !important;
-}
-
-/* Same hover as Submit */
-form .text-center .complaint-action-btn:hover {
-    background: linear-gradient(
-        135deg,
-        #3B82F6,
-        #8B5CF6
-    ) !important;
-
-    color: white !important;
-
-    transform: translateY(-5px) !important;
-
-    box-shadow:
-        0 15px 35px rgba(99, 102, 241, 0.55),
-        0 0 25px rgba(59, 130, 246, 0.35) !important;
-}
-
-/* Same click effect */
-form .text-center .complaint-action-btn:active {
-    transform: translateY(-1px) scale(0.98) !important;
-}
-
 /* ================================
    Submit Confirmation Popup
 ================================ */
@@ -3902,6 +3702,50 @@ body {
 .nr-report-btn:hover {
     transform: translateY(-2px);
 }
+
+
+.nr-notification-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    color: #9be7a7;
+    text-decoration: none;
+    border: 1px solid rgba(155, 231, 167, 0.22);
+    border-radius: 12px;
+    background: rgba(155, 231, 167, 0.07);
+    transition: all 0.25s ease;
+}
+
+.nr-notification-link:hover {
+    color: #c8ffd0;
+    background: rgba(155, 231, 167, 0.15);
+    border-color: rgba(155, 231, 167, 0.5);
+    transform: translateY(-2px);
+}
+
+.nr-notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #071923;
+    border-radius: 20px;
+    background: #9be7a7;
+    color: #10291f;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+}
+
 
 
 
@@ -6483,4 +6327,667 @@ body {
 }
 .user-menu-item{
     text-decoration: none;
+}
+
+/* =========================================
+   CONTACT / FOOTER
+========================================= */
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 40px 45px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 70px;
+}
+
+.contact-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.contact-brand strong {
+    display: block;
+    color: #F7F4EC;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.contact-brand small {
+    display: block;
+    margin-top: 4px;
+    color: #8DE3A4;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.contact-brand p {
+    max-width: 310px;
+    margin-top: 22px;
+
+    color: #8C98A4;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* COLUMN */
+
+.contact-column h3 {
+    margin-bottom: 22px;
+
+    color: #F7F4EC;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* CONTACT ITEMS */
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    margin-bottom: 19px;
+}
+
+.contact-item > i {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(141, 227, 164, 0.10);
+    color: #8DE3A4;
+
+    font-size: 15px;
+}
+
+.contact-item strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #F7F4EC;
+    font-size: 12px;
+}
+
+.contact-item span {
+    display: block;
+
+    color: #8C98A4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* QUICK LINKS */
+
+.contact-column > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    color: #8C98A4;
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: 0.25s ease;
+}
+
+.contact-column > a i {
+    color: #8DE3A4;
+    font-size: 11px;
+}
+
+.contact-column > a:hover {
+    color: #F7F4EC;
+    transform: translateX(4px);
+}
+
+
+/* BOTTOM */
+
+.contact-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 22px 40px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #667784;
+    font-size: 11px;
+}
+
+.contact-bottom i {
+    margin-left: 5px;
+    color: #8DE3A4;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 55px 25px 35px;
+    }
+
+    .contact-bottom {
+        padding: 20px 25px;
+
+        flex-direction: column;
+        gap: 8px;
+
+        text-align: center;
+    }
+
+}
+
+.contact-item a {
+    display: block;
+
+    color: #8C98A4;
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: 0.25s ease;
+}
+
+.contact-item a:hover {
+    color: #8DE3A4;
+}
+/* =========================================
+   HERO ENTRANCE ANIMATION
+========================================= */
+
+.nr-hero-left {
+    animation: heroLeftIn 0.9s ease-out both;
+}
+
+.nr-hero-message {
+    animation: heroMessageIn 1s ease-out 0.25s both;
+}
+
+.nr-ai-badge {
+    animation:
+        heroBadgeIn 0.9s ease-out 0.45s both,
+        heroBadgeFloat 4s ease-in-out 1.4s infinite;
+}
+
+
+@keyframes heroLeftIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes heroMessageIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+@keyframes heroBadgeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+@keyframes heroBadgeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+}
+
+/* =========================================
+   CIVICLENS AI - SLIDING NAVBAR
+========================================= */
+
+.nr-nav {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+
+    white-space: nowrap;
+}
+
+.nr-nav a {
+    position: relative;
+    color: #F7F4EC !important;
+    text-decoration: none !important;
+    transition: color 0.25s ease;
+}
+
+
+/* Disable ALL old individual underlines */
+
+.nr-nav a::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* ONE moving underline */
+
+.nr-nav .nav-slider {
+    position: absolute;
+
+    bottom: -8px;
+    left: 0;
+
+    width: 22px;
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: #8DE3A4;
+
+    transition:
+        left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   FEEDBACK SECTION
+========================= */
+
+.nr-feedback-section {
+    min-height: 360px;
+    padding: 90px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(14, 92, 74, 0.28),
+            transparent 55%
+        ),
+        #071A2B;
+    border-top: 1px solid rgba(141, 227, 164, 0.08);
+    border-bottom: 1px solid rgba(141, 227, 164, 0.08);
+}
+
+.nr-feedback-content {
+    max-width: 700px;
+}
+
+.nr-feedback-section .nr-eyebrow {
+    margin-bottom: 18px;
+    color: #8DE3A4;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.nr-feedback-section h2 {
+    margin: 0;
+    color: #F7F4EC;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nr-feedback-section p {
+    margin: 18px auto 0;
+    max-width: 580px;
+    color: #8C98A4;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FEEDBACK FORM
+========================= */
+
+.feedback-form {
+    width: 100%;
+    max-width: 620px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 17px;
+    border: 1px solid rgba(141, 227, 164, 0.18);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: #F7F4EC;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.feedback-form input {
+    height: 52px;
+}
+
+.feedback-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+    color: #8C98A4;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    border-color: #8DE3A4;
+    background: rgba(141, 227, 164, 0.06);
+    box-shadow: 0 0 0 3px rgba(141, 227, 164, 0.08);
+}
+
+.feedback-form button {
+    align-self: center;
+    margin-top: 5px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    background: #8DE3A4 !important;
+    color: #071A2B !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.feedback-form button:hover {
+    background: #071A2B !important;
+    color: #8DE3A4 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(141, 227, 164, 0.18) !important;
+}
+
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    height: 54px;
+    padding: 0 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border-radius: 30px;
+
+    background: #071A2B;
+    color: #8DE3A4;
+
+    border: 1px solid rgba(141, 227, 164, 0.35);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.25s ease;
+
+    z-index: 9999;
+}
+
+.back-to-top:hover {
+    background: #8DE3A4;
+    color: #071A2B;
+    transform: translateY(-3px);
+}
+
+.home-icon {
+    font-size: 18px;
+}
+
+.top-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.nr-issue-card{
+    text-decoration: none !important;
+    color: inherit;
+}
+
+.about-description {
+    max-width: 520px;
+    margin-top: 18px;
+    padding: 14px 18px;
+
+    color: #F7F4EC;
+    font-size: 15px;
+    line-height: 1.6;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(141, 227, 164, 0.35);
+    border-radius: 12px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* =================================
+   CONTACT NUMBER CHANGED POPUP
+================================= */
+
+.success-popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(3, 15, 25, 0.45);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 100000;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+.success-popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* POPUP CARD */
+
+.success-popup {
+    width: 380px;
+    max-width: 90%;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: rgba(7, 26, 43, 0.88);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(141, 227, 164, 0.35);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45);
+
+    color: #F7F4EC;
+
+    transform: translateY(15px) scale(0.96);
+
+    transition: transform 0.3s ease;
+}
+
+.success-popup-overlay.show .success-popup {
+    transform: translateY(0) scale(1);
+}
+
+
+/* SUCCESS ICON */
+
+.popup-success-icon {
+    width: 48px;
+    height: 48px;
+
+    margin: 0 auto 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(141, 227, 164, 0.12);
+
+    border: 1px solid rgba(141, 227, 164, 0.55);
+
+    color: #8DE3A4;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* TITLE */
+
+.success-popup h3 {
+    margin: 0 0 8px;
+
+    color: #F7F4EC;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* MESSAGE */
+
+.success-popup p {
+    margin: 0 auto 22px;
+
+    color: rgba(247, 244, 236, 0.68);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* BUTTON */
+
+.success-popup button {
+    padding: 10px 22px;
+
+    border: 1px solid #8DE3A4;
+    border-radius: 999px;
+
+    background: #8DE3A4;
+    color: #071A2B;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.success-popup button:hover {
+    background: transparent;
+    color: #8DE3A4;
+
+    transform: translateY(-2px);
 }

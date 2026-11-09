@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create Account | CivicLens AI</title>
+    <title>Create Account | CivicResolve AI</title>
 
     <style>
         * {
@@ -115,6 +115,18 @@
 
         .field input::placeholder {
             color: #71808d;
+        }
+
+        .username-hint {
+            margin-top: 7px;
+            color: #71808d;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .username-hint strong {
+            color: #45b99b;
+            font-weight: 600;
         }
 
         .otp-row {
@@ -361,6 +373,44 @@
                 font-size: 25px;
             }
         }
+
+        
+        /* Email field — match the existing CivicResolve glass design */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #f5f7f3;
+            font-weight: 700;
+        }
+
+        .form-group input[type="email"] {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 18px 20px;
+            border: 1px solid rgba(141, 227, 164, 0.18);
+            border-radius: 20px;
+            outline: none;
+            color: #f5f7f3;
+            background: rgba(5, 27, 43, 0.65);
+            font: inherit;
+            font-size: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input[type="email"]::placeholder {
+            color: #7895a9;
+        }
+
+        .form-group input[type="email"]:focus {
+            border-color: #8de3a4;
+            box-shadow: 0 0 0 3px rgba(141, 227, 164, 0.09);
+        }
+
     </style>
 </head>
 
@@ -369,7 +419,7 @@
 <div class="signup-wrapper">
 
     <div class="brand">
-        <h1>CivicLens <span>AI</span></h1>
+        <h1>CivicResolve <span>AI</span></h1>
         <p>Detect. Route. Resolve.</p>
     </div>
 
@@ -404,6 +454,40 @@
             </div>
 
             <div class="field">
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a unique username"
+                    required
+                    maxlength="30"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="username-hint">
+                Use 3-30 characters. You can use letters, numbers, underscores (_) and dots (.).
+            </div>
+
+            <br>
+
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+
+            <div class="field">
                 <label for="phone">Phone Number</label>
 
                 <input
@@ -416,6 +500,8 @@
                     autocomplete="tel"
                 >
             </div>
+
+            
 
             <div class="field">
                 <label for="password">Password</label>
@@ -508,7 +594,7 @@
         href="{% url 'home' %}"
         class="back-home"
     >
-        ← Back to CivicLens AI
+        ← Back to CivicResolve AI
     </a>
 
 </div>

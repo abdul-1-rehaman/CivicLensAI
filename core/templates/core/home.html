@@ -1,1227 +1,3248 @@
 {% load i18n %}
+
 {% get_current_language as CURRENT_LANGUAGE %}
+
 {% load static %}
 
 
+
+
+
 <!DOCTYPE html>
+
 <html lang="en">
+
+
 
 <head>
 
+
+
     <meta charset="UTF-8">
 
+
+
     <meta
+
         name="viewport"
+
         content="width=device-width, initial-scale=1.0"
+
     >
 
-    <title>CivicLens AI</title>
+
+
+    <title>CivicResolve AI</title>
+
+
 
     <!-- Bootstrap -->
+
     <link
+
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+
         rel="stylesheet"
+
     >
+
+
 
     <!-- Bootstrap Icons -->
+
     <link
+
         rel="stylesheet"
+
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+
     >
+
+
 
     <!-- Google Fonts -->
+
     <link
+
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+
         rel="stylesheet"
+
     >
 
+
+
     <!-- Custom CSS -->
+
     <link
+
         rel="stylesheet"
+
         href="{% static 'core/style.css' %}?v=10"
+
     >
+
+
 
 </head>
 
 
+
+
+
 <body class="home-page">
 
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        {% if forloop.last %}
+
+            <div id="djangoSuccessPopup" class="django-success-popup">
+
+                <span class="success-check">✓</span>
+
+                <span>{{ message }}</span>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% endif %}
+
+
+
+
+
 <!-- =====================================================
+
      NAVBAR
+
 ===================================================== -->
+
+
 
 <nav class="nr-navbar">
 
+
+
     <div class="nr-navbar-inner">
+
+
 
         <!-- LOGO -->
 
+
+
         <a href="/" class="nr-brand">
 
-            <div class="nr-logo">
-                <i class="bi bi-signpost-split"></i>
-            </div>
+
+
+            <img
+
+                src="{% static 'core/images/civicresolve-icon-clean.png' %}"
+
+                alt="CivicResolve AI Logo"
+
+                class="civicresolve-logo"
+
+            >
+
+
 
             <div>
 
+
+
                 <div class="nr-brand-name">
-                    CivicLens AI
+
+                    CivicResolve AI
+
                 </div>
+
+
 
                 <div class="nr-brand-tagline">
-                    {% translate "Detect. Route. Resolve." %}
+
+                    {% translate "Detect. Report. Route. Resolve." %}
+
                 </div>
 
+
+
             </div>
+
+
 
         </a>
 
 
+
+
+
         <!-- NAVIGATION -->
+
+
 
         <div class="nr-nav">
 
-            <a href="/" class="active">{% translate "Home" %}</a>
 
-            <a href="#about">
-                {% translate "About" %}
+
+            <a href="/" class="nav-link">
+
+                Home
+
             </a>
 
-            <a href="#contact">
-                {% translate "Contact" %}
+
+
+            <a href="#about" class="nav-link">
+
+                About
+
             </a>
+
+
+
+            <a href="#issues" class="nav-link">
+
+                Issues
+
+            </a>
+
+
+
+            {% if user.is_authenticated %}
+
+
+
+                <a href="{% url 'my_complaints' %}" class="nav-link">
+
+                    My Complaints
+
+                </a>
+
+
+
+            {% endif %}
+
+
+
+            {% if user.is_authenticated %}
+
+                <a href="#feedback" class="nav-link">
+
+                    Feedback
+
+                </a>
+
+            {% endif %}
+
+
+
+            <a href="#contact" class="nav-link">
+
+                Contact Us
+
+            </a>
+
+
 
             <span class="nav-slider"></span>
+
+
 
         </div>
 
        <div class="nr-auth-buttons">
 
+
+
             {% if user.is_authenticated %}
+
+                
+                <a href="{% url 'citizen_notifications' %}"
+                class="nr-notification-link"
+                aria-label="My notifications"
+                title="My notifications">
+
+                    <svg width="21" height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+
+                    {% if unread_notifications_count > 0 %}
+                        <span class="nr-notification-badge">
+                            {{ unread_notifications_count }}
+                        </span>
+                    {% endif %}
+                </a>
+
 
                 <div class="user-nav">
 
+
+
                    <div class="user-profile" onclick="toggleUserMenu()">
+
+
 
                         <div class="user-icon">
 
+
+
                             <svg
+
                                 width="19"
+
                                 height="19"
+
                                 viewBox="0 0 24 24"
+
                                 fill="none"
+
                                 xmlns="http://www.w3.org/2000/svg"
+
                             >
+
                                 <circle
+
                                     cx="12"
+
                                     cy="8"
+
                                     r="4"
+
                                     fill="currentColor"
+
                                 />
 
+
+
                                 <path
+
                                     d="M4 21C4.8 16.8 7.5 14.5 12 14.5C16.5 14.5 19.2 16.8 20 21"
+
                                     fill="currentColor"
+
                                 />
+
                             </svg>
+
+
 
                         </div>
 
+
+
                         <span class="user-name">
+
                             {{ user.first_name }}
+
                         </span>
+
+
 
                     </div>
 
+
+
                     <!-- USER ACCOUNT DROPDOWN -->
+
+
 
                     <div class="user-menu" id="userMenu">
 
+
+
                         <div class="user-menu-header">
+
+
 
                             <div class="user-menu-avatar">
 
+
+
                                 <svg
+
                                     width="21"
+
                                     height="21"
+
                                     viewBox="0 0 24 24"
+
                                     fill="none"
+
                                     xmlns="http://www.w3.org/2000/svg"
+
                                 >
+
                                     <circle
+
                                         cx="12"
+
                                         cy="8"
+
                                         r="4"
+
                                         fill="currentColor"
+
                                     />
+
+
 
                                     <path
+
                                         d="M4 21C4.8 16.8 7.5 14.5 12 14.5C16.5 14.5 19.2 16.8 20 21"
+
                                         fill="currentColor"
+
                                     />
+
                                 </svg>
 
+
+
                             </div>
+
+
 
                             <div class="user-menu-info">
 
+
+
                                 <strong>
+
                                     {{ user.first_name }}
+
                                 </strong>
 
+
+
                                 <span>
+
                                     {{ user.username }}
+
                                 </span>
 
+
+
                             </div>
+
+
 
                         </div>
 
 
+
+
+
                         <div class="user-menu-divider"></div>
+
+
+
 
 
                         <div class="user-menu-options">
 
+
+
                             <a
+
                             href="{% url 'change_name' %}"
+
                             class="user-menu-item"
+
                         >
+
                             <span class="menu-item-icon">✎</span>
+
                             <span>Change Name</span>
+
                         </a>
 
 
+
+
+
                             <a
+
                                 href="{% url 'change_phone' %}"
+
                                 class="user-menu-item"
+
                             >
+
                                 <span class="menu-item-icon">📱</span>
+
                                 <span>Change Contact Number</span>
+
                             </a>
 
 
+
+
+
                             <a
+
                                 href="{% url 'change_password' %}"
+
                                 class="user-menu-item"
+
                             >
+
                                 <span class="menu-item-icon">◆</span>
+
                                 <span>Change Password</span>
+
                             </a>
 
 
+
+
+
                             <a
+
                             href="{% url 'my_complaints' %}"
+
                             class="user-menu-item"
+
                         >
+
                             <span class="menu-item-icon">▣</span>
+
                             <span>My Complaints</span>
+
                         </a>
 
 
+
+
+
                             <a
+
                                 href="{% url 'account_settings' %}"
+
                                 class="user-menu-item"
+
                             >
+
                                 <span class="menu-item-icon">⚙</span>
+
                                 <span>Account Settings</span>
+
                             </a>
+
+
 
                         </div>
+
+
+
 
 
                         <div class="user-menu-divider"></div>
 
 
+
+
+
                         <a
+
                             href="{% url 'logout' %}"
+
                             class="user-menu-logout"
+
                         >
+
                             <span class="menu-item-icon">↪</span>
+
                             <span>Logout</span>
+
                         </a>
+
+
 
                     </div>
 
+
+
                 </div>
+
+
 
             {% else %}
 
+
+
                 <a href="{% url 'login' %}" class="nr-login-btn">
+
                     Login
+
                 </a>
+
+
 
                 <a href="{% url 'signup' %}" class="nr-register-btn">
+
                     Register
+
                 </a>
 
+
+
             {% endif %}
+
+
 
         </div>
 
 
+
+
+
     </div>
+
+
 
 </nav>
 
 
 
+
+
+
+
 <!-- =====================================================
+
      HERO
+
 ===================================================== -->
+
+
 
 <section class="nr-hero">
 
+
+
     <div class="nr-hero-bg"></div>
+
+
 
     <div class="nr-hero-overlay"></div>
 
 
+
+
+
     <div class="nr-hero-content">
+
+
 
         <div class="nr-hero-left">
 
+
+
             <div class="nr-eyebrow">
+
                 {% translate "A CLEANER, SMARTER BENGALURU" %}
+
             </div>
+
+
+
 
 
             <h1>
 
+
+
                 {% translate "See it." %}<br>
+
                 {% translate "Report it." %}<br>
+
                 <span>{% translate "Get it Resolved." %}</span>
+
+
 
             </h1>
 
 
+
+
+
             <p>
 
+
+
                 {% translate "AI-powered civic issue detection and smart routing to BBMP and BWSSB for a better tomorrow." %}
+
+
 
             </p>
 
 
+
+
+
             <div class="nr-hero-buttons">
+
+
 
                 {% if user.is_authenticated %}
 
+
+
                     <a
+
                         href="{% url 'report_issue' %}"
+
                         class="nr-primary-btn"
+
                     >
+
                         <i class="bi bi-camera-fill"></i>
+
                         {% translate "Report an Issue" %}
+
                     </a>
+
+
 
                 {% else %}
 
+
+
                     <a
+
                         href="{% url 'login' %}"
+
                         class="nr-primary-btn"
+
                     >
+
                         <i class="bi bi-camera-fill"></i>
+
                         {% translate "Report an Issue" %}
+
                     </a>
+
+
 
                 {% endif %}
 
 
+
+
+
                 <a
+
                     href="{% url 'track_complaint' %}"
+
                     class="nr-secondary-btn"
+
                 >
+
                     {% translate "Track Complaint" %}
+
                 </a>
+
+
 
             </div>
 
+
+
         </div>
+
+
+
 
 
         <!-- RIGHT SIDE MESSAGE -->
 
+
+
         <div class="nr-hero-message">
 
+
+
             <div>
+
                 {% translate "Namma" %}<br>
+
                 {% translate "Bengaluru" %}<br>
+
                 {% translate "Cleaner" %}<br>
+
                 {% translate "Together" %}
+
             </div>
+
+
 
             <span></span>
 
+
+
         </div>
+
+
+
 
 
         <!-- AI BADGE -->
 
+
+
         <div class="nr-ai-badge">
+
+
 
             <i class="bi bi-leaf"></i>
 
+
+
             <div>
 
+
+
                 <small>
+
                     {% translate "Powered by AI" %}
+
                 </small>
 
+
+
                 <strong>
+
                     {% translate "For a Better Bengaluru" %}
+
                 </strong>
+
+
 
             </div>
 
+
+
         </div>
 
+
+
     </div>
+
+
 
 </section>
 
 
 
+
+
+
+
 <!-- =====================================================
+
      ISSUES
+
 ===================================================== -->
 
+
+
 <section
+
     id="issues"
+
     class="nr-issues-section"
+
 >
+
+
 
     <div class="nr-section-heading">
 
+
+
         <div class="nr-eyebrow-dark">
+
             {% translate "REAL PROBLEMS. REAL SOLUTIONS." %}
+
         </div>
 
+
+
         <h2>
-            {% translate "Issues We" %}
-            <span>{% translate "Help Resolve" %}</span>
+
+            {% translate "Civic Issues We" %}
+
+            <span>{% translate "Help To Resolve" %}</span>
+
         </h2>
 
+
+
         <p>
+
             {% translate "Our AI identifies civic issues from your photos and routes them to the right department." %}
+
         </p>
 
+
+
     </div>
+
+
+
+
 
 
 
     <div class="nr-issues-grid">
 
 
+
+
+
         <!-- 1 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Potholes"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/potholes.jpg' %}"
+
                 alt="Potholes"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon red">
+
                     <i class="bi bi-cone-striped"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Potholes
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Report potholes for safer roads.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 2 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Damaged%20Roads"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/damaged-roads.jpg' %}"
+
                 alt="Damaged Roads"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon yellow">
+
                     <i class="bi bi-signpost-split"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Damaged Roads
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Help us fix damaged roads.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 3 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Garbage & Waste"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/garbage.jpg' %}"
+
                 alt="Garbage Waste"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon blue">
+
                     <i class="bi bi-trash3"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Garbage & Waste
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Report garbage and unclean areas.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 4 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Broken Streetlights"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/streetlights.jpg' %}"
 
+
+
                 alt="Broken Streetlights"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon orange">
+
                     <i class="bi bi-lightbulb"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Broken Streetlights
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Safer streets, brighter nights.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 5 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Water Leakage"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/water-leakage.jpg' %}"
+
                 alt="Water Leakage"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon purple">
+
                     <i class="bi bi-droplet"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Water Leakage
+
                     </h3>
 
+
+
                     <span>
+
                         BWSSB
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Report water pipe leakages.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 6 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Open Manhole"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/open-manholes.jpg' %}"
 
+
+
                 alt="Open Manhole"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon blue">
+
                     <i class="bi bi-exclamation-triangle"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Open Manholes
+
                     </h3>
 
+
+
                     <span>
+
                         BWSSB
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Prevent accidents. Report now.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 7 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Drainage & Waterlogging"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/drainage.jpg' %}"
+
                 alt="Drainage Waterlogging"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon navy">
+
                     <i class="bi bi-cloud-rain"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Drainage & Waterlogging
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Help keep Bengaluru flood-free.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 8 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Fallen Trees"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/fallen-trees.jpg' %}"
+
                 alt="Fallen Trees"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon yellow">
+
                     <i class="bi bi-tree"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Fallen Trees
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Report fallen or dangerous trees.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 9 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Damaged Traffic Signals"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/traffic-signals.jpg' %}"
+
                 alt="Damaged Traffic Signals"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon red">
+
                     <i class="bi bi-stoplights"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Damaged Traffic Signals
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Keep our roads safe and smooth.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
+
 
 
 
         <!-- 10 -->
 
-        <div class="nr-issue-card">
+
+
+        <a
+
+            href="{% url 'report_issue' %}?category=Damaged Footpaths"
+
+            class="nr-issue-card"
+
+        >
+
+
 
             <img
+
                 src="{% static 'core/images/issues/footpath.jpg' %}"
+
                 alt="Damaged Footpaths"
+
             >
+
+
 
             <div class="nr-issue-content">
 
+
+
                 <div class="nr-issue-icon green">
+
                     <i class="bi bi-person-walking"></i>
+
                 </div>
+
+
 
                 <div>
 
+
+
                     <h3>
+
                         Damaged Footpaths
+
                     </h3>
 
+
+
                     <span>
+
                         BBMP
+
                     </span>
+
+
 
                 </div>
 
+
+
                 <p>
+
                     Better footpaths for a walkable city.
+
                 </p>
+
+
 
             </div>
 
-        </div>
+
+
+        </a>
+
+
+
 
 
     </div>
+
+
 
 </section>
 
 
 
+
+
+
+
 <!-- =====================================================
+
      STATS
+
 ===================================================== -->
+
+
 
 <section class="nr-stats">
 
+
+
     <div class="nr-stat">
 
+
+
         <div class="nr-stat-icon">
+
             <i class="bi bi-grid-3x3-gap"></i>
+
         </div>
+
+
 
         <div>
 
+
+
             <strong>
+
                 10
+
             </strong>
 
+
+
             <span>
+
                 Civic Issues Covered
+
             </span>
 
+
+
         </div>
+
+
 
     </div>
 
 
 
+
+
+
+
     <div class="nr-stat">
 
+
+
         <div class="nr-stat-icon">
+
             <i class="bi bi-building"></i>
+
         </div>
+
+
 
         <div>
 
+
+
             <strong>
+
                 2
+
             </strong>
 
+
+
             <span>
+
                 Departments Integrated
+
                 <small>BBMP & BWSSB</small>
+
             </span>
 
+
+
         </div>
+
+
 
     </div>
 
 
 
+
+
+
+
     <div class="nr-stat">
 
+
+
         <div class="nr-stat-icon">
+
             <i class="bi bi-robot"></i>
+
         </div>
+
+
 
         <div>
 
+
+
             <strong>
+
                 AI
+
             </strong>
 
+
+
             <span>
+
                 Smart Detection
+
                 <small>& Routing</small>
+
             </span>
+
+
 
         </div>
 
+
+
     </div>
+
+
+
+
 
 
 
     <div class="nr-stat">
 
+
+
         <div class="nr-stat-icon">
+
             <i class="bi bi-people"></i>
+
         </div>
+
+
 
         <div>
 
+
+
             <strong>
+
                 <i class="bi bi-three-dots"></i>
+
             </strong>
 
+
+
             <span>
+
                 A Cleaner
+
                 <small>Bengaluru Together</small>
+
             </span>
+
+
 
         </div>
 
+
+
     </div>
+
+
 
 </section>
 
 
 
+
+
+
+
 <!-- =====================================================
+
      FINAL CTA
+
 ===================================================== -->
 
+
+
 <section
+
     id="about"
+
     class="nr-final-section"
+
 >
+
+
 
     <div class="nr-final-overlay"></div>
 
 
+
+
+
     <div class="nr-final-content">
+
+
 
         <div class="nr-final-left">
 
+
+
             <div class="nr-eyebrow">
+
                 SMALL REPORTS. BIGGER CHANGE.
+
             </div>
+
+
+
 
 
             <h2>
 
+
+
                 Let's Build a Cleaner,<br>
 
+
+
                 Safer <span>Bengaluru.</span>
+
+
 
             </h2>
 
 
+
+
+
             <p>
 
+
+
                 Your eyes on the ground. Our AI in action.<br>
+
                 Together for a better tomorrow.
+
+
 
             </p>
 
 
+
+            <p class="about-description">
+
+                Report civic issues with AI, share their location, and get them routed to the right department for faster resolution.<br>
+
+                Track your complaint and stay updated until the issue is resolved.
+
+            </p>
+
+
+
+
+
             <a
+
                 href="{% url 'report_issue' %}"
+
                 class="nr-primary-btn"
+
             >
+
+
 
                 <i class="bi bi-camera-fill"></i>
 
+
+
                 Report an Issue
+
+
 
                 <i class="bi bi-arrow-right"></i>
 
+
+
             </a>
 
+
+
         </div>
+
+
+
+
 
 
 
         <div class="nr-final-features">
 
+
+
             <div>
+
+
 
                 <i class="bi bi-stars"></i>
 
+
+
                 <div>
 
+
+
                     <strong>
+
                         AI-Powered
+
                     </strong>
 
+
+
                     <span>
+
                         Instant issue detection
+
                     </span>
 
+
+
                 </div>
+
+
 
             </div>
 
 
+
+
+
             <div>
+
+
 
                 <i class="bi bi-geo-alt"></i>
 
+
+
                 <div>
 
+
+
                     <strong>
+
                         Smart Routing
+
                     </strong>
 
+
+
                     <span>
+
                         Automatically to BBMP / BWSSB
+
                     </span>
+
+
 
                 </div>
 
+
+
             </div>
+
+
+
 
 
             <div>
 
+
+
                 <i class="bi bi-clock-history"></i>
+
+
 
                 <div>
 
+
+
                     <strong>
+
                         Track Progress
+
                     </strong>
 
+
+
                     <span>
+
                         Stay updated in real time
+
                     </span>
+
+
 
                 </div>
 
+
+
             </div>
 
+
+
         </div>
+
+
+
+
 
 
 
         <div class="nr-final-message">
 
+
+
             Namma<br>
+
             City.<br>
+
             Namma<br>
+
             Responsibility.
+
+
 
             <span></span>
 
+
+
         </div>
 
+
+
     </div>
+
+
 
 </section>
 
 
 
+
+
+
+
 <!-- =====================================================
+
      FOOTER
+
 ===================================================== -->
 
-<footer
-    id="contact"
-    class="nr-footer"
->
-
-    <div class="nr-footer-inner">
 
 
-        <div class="nr-footer-brand">
+<!-- FEEDBACK -->
 
-            <div class="nr-logo">
-                <i class="bi bi-signpost-split"></i>
-            </div>
+<section id="feedback" class="nr-feedback-section">
 
-            <div>
 
-                <strong>
-                CivicLens AI
-                </strong>
 
-                <small>
-                    Detect. Route. Resolve.
-                </small>
+    <div class="nr-feedback-content">
 
-            </div>
+
+
+        <div class="nr-eyebrow">
+
+            YOUR VOICE MATTERS
 
         </div>
 
 
-        <div class="nr-footer-text">
 
-            A cleaner Bengaluru<br>
-            is a brighter tomorrow.
+        <h2>Share Your Feedback</h2>
+
+
+
+        <p>
+
+            Help us improve CivicResolve AI by sharing your experience.
+
+        </p>
+
+
+
+         <form
+
+            class="feedback-form"
+
+            method="POST"
+
+            action="{% url 'submit_feedback' %}"
+
+        >
+
+            {% csrf_token %}
+
+
+
+            <input
+
+                type="text"
+
+                name="name"
+
+                placeholder="Your Name"
+
+                required
+
+            >
+
+
+
+            <textarea
+
+                name="message"
+
+                placeholder="Tell us about your experience..."
+
+                rows="5"
+
+                required
+
+            ></textarea>
+
+
+
+            <button type="submit">
+
+                Submit Feedback
+
+            </button>
+
+
+
+        </form>
+
+
+
+    </div>
+
+
+
+</section>
+
+
+
+<footer
+
+    id="contact"
+
+    class="nr-footer"
+
+>
+
+
+
+    <div class="contact-container">
+
+
+
+        <!-- BRAND -->
+
+        <div class="contact-brand">
+
+
+
+            <div class="contact-brand-top">
+
+
+
+                <div class="nr-logo">
+
+                    <i class="bi bi-signpost-split"></i>
+
+                </div>
+
+
+
+                <div>
+
+                    <strong>CivicResolve AI</strong>
+
+
+
+                    <small>
+
+                        Detect. Report. Route. Resolve.
+
+                    </small>
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <p>
+
+                A smarter way to report civic issues
+
+                and build a cleaner Bengaluru together.
+
+            </p>
+
+
+
+        </div>
+
+
+
+
+
+        <!-- CONTACT -->
+
+        <div class="contact-column">
+
+
+
+            <h3>Contact Us</h3>
+
+
+
+
+
+            <div class="contact-item">
+
+
+
+                <i class="bi bi-building"></i>
+
+
+
+                <div>
+
+                    <strong>Departments</strong>
+
+                    <span>BBMP &amp; BWSSB</span>
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+           <div class="contact-item">
+
+
+
+    <i class="bi bi-telephone"></i>
+
+
+
+    <div>
+
+        <strong>Phone</strong>
+
+
+
+        <a href="tel:9019540528">
+
+            9019540528
+
+        </a>
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<div class="contact-item">
+
+
+
+    <i class="bi bi-envelope"></i>
+
+
+
+    <div>
+
+        <strong>Email</strong>
+
+
+
+        <a href="mailto:msabdul278@gmail.com">
+
+            msabdul278@gmail.com
+
+        </a>
+
+    </div>
+
+
+
+</div>
+
+
+
+        </div>
+
+
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="contact-column">
+
+
+
+            <h3>Quick Links</h3>
+
+
+
+            <a href="#about">
+
+                <i class="bi bi-arrow-right"></i>
+
+                About CivicResolve AI
+
+            </a>
+
+
+
+            <a href="#issues">
+
+                <i class="bi bi-arrow-right"></i>
+
+                Issues We Help Resolve
+
+            </a>
+
+
+
+            <a href="{% url 'track_complaint' %}">
+
+                <i class="bi bi-arrow-right"></i>
+
+                Track Complaint
+
+            </a>
+
+
+
+            {% if user.is_authenticated %}
+
+
+
+                <a href="{% url 'report_issue' %}">
+
+                    <i class="bi bi-arrow-right"></i>
+
+                    Report an Issue
+
+                </a>
+
+
+
+            {% else %}
+
+
+
+                <a href="{% url 'login' %}">
+
+                    <i class="bi bi-arrow-right"></i>
+
+                    Report an Issue
+
+                </a>
+
+
+
+            {% endif %}
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- BOTTOM -->
+
+    <div class="contact-bottom">
+
+
+
+        <span>
+
+            © 2026 CivicResolve AI
+
+        </span>
+
+
+
+        <span>
+
+            Built for a cleaner Bengaluru
 
             <i class="bi bi-leaf"></i>
 
-        </div>
+        </span>
+
+
 
     </div>
+
+
 
 </footer>
 
+
+
 <script>
+
 function toggleUserMenu() {
+
     const menu = document.getElementById("userMenu");
 
+
+
     if (!menu) {
+
         console.error("userMenu not found");
+
         return;
+
     }
 
+
+
     menu.classList.toggle("show");
+
 }
+
+
 
 document.addEventListener("click", function(event) {
 
+
+
     const menu = document.getElementById("userMenu");
+
     const profile = document.querySelector(".user-profile");
 
+
+
     if (!menu || !profile) {
+
+        return;
+
+    }
+
+
+
+    if (
+
+        !profile.contains(event.target) &&
+
+        !menu.contains(event.target)
+
+    ) {
+
+        menu.classList.remove("show");
+
+    }
+
+
+
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+<!-- ACCOUNT UPDATE SUCCESS TOAST -->
+
+<div id="accountUpdateToast" class="account-update-toast">
+
+    <div class="account-update-icon">
+        ✓
+    </div>
+
+    <span id="accountUpdateTitle" class="account-update-title">
+        Updated Successfully
+    </span>
+
+</div>
+
+
+<style>
+
+
+
+    #feedback {
+
+    scroll-margin-top: 160px;
+
+}
+
+
+
+    html {
+
+        scroll-behavior: smooth;
+
+    }
+
+
+
+    #feedback {
+
+        scroll-margin-top: 100px;
+
+    }
+
+
+
+.civicresolve-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    object-fit: contain;
+
+    display: block;
+
+}
+
+
+
+
+
+/* ================================
+
+   DJANGO SUCCESS MESSAGE
+
+================================ */
+
+
+
+.django-success-popup {
+    position: fixed;
+
+    top: 30px;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    background: rgba(7, 26, 43, 0.82);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(141, 227, 164, 0.4);
+
+    border-radius: 14px;
+
+    color: #F7F4EC;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+
+    z-index: 100000;
+
+    pointer-events: none;
+
+    transform: translateX(-50%);
+
+    animation: civicToastAnimation 3s ease-in-out forwards;
+}
+
+
+/* CHECK ICON */
+
+.django-success-popup .success-check {
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: rgba(14, 92, 74, 0.9);
+
+    border: 1px solid #8DE3A4;
+
+    color: #8DE3A4;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* TOAST ANIMATION */
+
+@keyframes civicToastAnimation {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+
+/* ================================
+   ACCOUNT UPDATE SUCCESS TOAST
+================================ */
+
+.account-update-toast {
+    position: fixed !important;
+    top: 30px !important;
+    left: 50% !important;
+
+    display: none;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    background: rgba(7, 26, 43, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(141, 227, 164, 0.4);
+    border-radius: 14px;
+
+    color: #F7F4EC;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+
+    z-index: 999999 !important;
+    pointer-events: none;
+
+    transform: translateX(-50%);
+}
+
+.account-update-toast.show {
+    display: flex !important;
+    animation: accountToastAnimation 2.5s ease-in-out forwards;
+}
+
+.account-update-icon {
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: rgba(14, 92, 74, 0.9);
+
+    border: 1px solid #8DE3A4;
+
+    color: #8DE3A4;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.account-update-title {
+    color: #F7F4EC;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes accountToastAnimation {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+
+
+</style>
+
+
+
+
+
+
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+
+    const nav = document.querySelector(".nr-nav");
+
+    const links = document.querySelectorAll(".nr-nav .nav-link");
+
+    const slider = document.querySelector(".nr-nav .nav-slider");
+
+
+
+    if (!nav || !links.length || !slider) {
+
+        return;
+
+    }
+
+
+
+
+
+    function moveSlider(link) {
+
+
+
+        if (!link) {
+
+            return;
+
+        }
+
+
+
+        const navRect = nav.getBoundingClientRect();
+
+        const linkRect = link.getBoundingClientRect();
+
+
+
+        const left =
+
+            linkRect.left -
+
+            navRect.left +
+
+            (linkRect.width / 2) -
+
+            11;
+
+
+
+        slider.style.left = left + "px";
+
+    }
+
+
+
+
+
+    function setActive(link) {
+
+
+
+        links.forEach(function (item) {
+
+            item.classList.remove("active");
+
+        });
+
+
+
+        if (link) {
+
+            link.classList.add("active");
+
+            moveSlider(link);
+
+        }
+
+    }
+
+
+
+
+
+    /* Hover → slide underline */
+
+
+
+    links.forEach(function (link) {
+
+
+
+        link.addEventListener("mouseenter", function () {
+
+            moveSlider(this);
+
+        });
+
+
+
+    });
+
+
+
+
+
+    /* Scroll → update active section */
+
+
+
+    function updateNavbar() {
+
+
+
+        const scrollPosition = window.scrollY + 200;
+
+
+
+        const about = document.getElementById("about");
+
+        const contact = document.getElementById("contact");
+
+
+
+        if (
+
+            contact &&
+
+            scrollPosition >= contact.offsetTop
+
+        ) {
+
+
+
+            setActive(
+
+                document.querySelector(
+
+                    '.nav-link[href="#contact"]'
+
+                )
+
+            );
+
+
+
+        } else if (
+
+            about &&
+
+            scrollPosition >= about.offsetTop
+
+        ) {
+
+
+
+            setActive(
+
+                document.querySelector(
+
+                    '.nav-link[href="#about"]'
+
+                )
+
+            );
+
+
+
+        } else {
+
+
+
+            setActive(
+
+                document.querySelector(
+
+                    '.nav-link[href="/"]'
+
+                )
+
+            );
+
+
+
+        }
+
+    }
+
+
+
+
+
+    window.addEventListener("scroll", updateNavbar);
+
+
+
+    window.addEventListener("resize", updateNavbar);
+
+
+
+
+
+    /* Initial position */
+
+
+
+    updateNavbar();
+
+
+
+});
+
+</script>
+
+
+
+<!-- BACK TO TOP BUTTON -->
+
+<button
+
+    id="backToTop"
+
+    class="back-to-top"
+
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+
+    aria-label="Back to top"
+
+    hidden
+
+>
+
+    <span class="home-icon">⌂</span>
+
+    <span>Home</span>
+
+    <span class="top-arrow">↑</span>
+
+</button>
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+
+    const backToTop = document.getElementById("backToTop");
+
+
+
+    if (!backToTop) {
+
+        return;
+
+    }
+
+
+
+    window.addEventListener("scroll", function () {
+
+
+
+        if (window.scrollY > 400) {
+
+            backToTop.hidden = false;
+
+        } else {
+
+            backToTop.hidden = true;
+
+        }
+
+
+
+    });
+
+
+
+});
+
+</script>
+
+
+
+
+
+<!-- ACCOUNT UPDATE SUCCESS TOAST -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const popup = document.getElementById("accountUpdateToast");
+    const title = document.getElementById("accountUpdateTitle");
+
+    if (!popup || !title) {
+        console.log("Account update popup elements not found.");
         return;
     }
 
-    if (
-        !profile.contains(event.target) &&
-        !menu.contains(event.target)
-    ) {
-        menu.classList.remove("show");
+    let showPopup = false;
+
+    if (params.get("name_changed") === "1") {
+
+        title.textContent = "Name Updated";
+        showPopup = true;
+
+    } else if (params.get("phone_changed") === "1") {
+
+        title.textContent = "Contact Number Updated";
+        showPopup = true;
+
+    } else if (params.get("password_changed") === "1") {
+
+        title.textContent = "Password Updated";
+        showPopup = true;
     }
 
-});
-</script>
+    if (showPopup) {
 
-<!-- Contact Number Changed Popup -->
-<div id="successPopup" class="success-popup-overlay">
-    <div class="success-popup">
+        popup.classList.add("show");
 
-        <div class="success-icon">
-            ✓
-        </div>
-
-        <h2>Success!</h2>
-
-        <p>Contact number changed successfully.</p>
-
-        <button onclick="closeSuccessPopup()">
-            Continue
-        </button>
-
-    </div>
-</div>
-
-<style>
-    .success-popup-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(7, 26, 43, 0.78);
-        backdrop-filter: blur(8px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-    }
-
-    .success-popup-overlay.show {
-        display: flex;
-        animation: fadeIn 0.25s ease;
-    }
-
-    .success-popup {
-        width: 90%;
-        max-width: 420px;
-        background: #071A2B;
-        border: 1px solid rgba(214, 179, 106, 0.45);
-        border-radius: 22px;
-        padding: 38px 32px;
-        text-align: center;
-        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
-        animation: popupIn 0.3s ease;
-    }
-
-    .success-icon {
-        width: 64px;
-        height: 64px;
-        margin: 0 auto 20px;
-        border-radius: 50%;
-        background: #0E5C4A;
-        border: 2px solid #8DE3A4;
-        color: #8DE3A4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 34px;
-        font-weight: 700;
-    }
-
-    .success-popup h2 {
-        margin: 0 0 10px;
-        color: #F7F4EC;
-        font-size: 25px;
-    }
-
-    .success-popup p {
-        margin: 0 0 28px;
-        color: #B8C3CC;
-        font-size: 15px;
-    }
-
-    .success-popup button {
-        width: 100%;
-        height: 48px;
-        border: 1px solid #8DE3A4;
-        border-radius: 999px;
-        background: #8DE3A4;
-        color: #071A2B;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.25s ease;
-    }
-
-    .success-popup button:hover {
-        background: #A4EAAF;
-        transform: translateY(-1px);
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
-
-    @keyframes popupIn {
-        from {
-            opacity: 0;
-            transform: scale(0.92) translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-    }
-</style>
-
-<script>
-    function closeSuccessPopup() {
-        const popup = document.getElementById("successPopup");
-
-        if (popup) {
+        setTimeout(function () {
             popup.classList.remove("show");
-        }
+        }, 2500);
 
-        // Remove the parameter from the URL
         window.history.replaceState(
             {},
             document.title,
@@ -1229,28 +3250,15 @@ document.addEventListener("click", function(event) {
         );
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const params = new URLSearchParams(window.location.search);
-
-        if (params.get("phone_changed") === "1") {
-            const popup = document.getElementById("successPopup");
-
-            if (popup) {
-                popup.classList.add("show");
-            }
-
-            // Clean URL without refreshing
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname
-            );
-        }
-
-    });
+});
 </script>
 
+
+
+
+
 </body>
+
+
 
 </html>

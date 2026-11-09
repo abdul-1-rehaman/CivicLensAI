@@ -1,0 +1,445 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Civic Issue Map | CivicResolve AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --bg: #061521;
+    --mint: #8de3a4;
+    --mint-bright: #b0ffd0;
+    --ivory: #f7f4ec;
+    --muted: #9aafbb;
+    --glass-border: rgba(190, 240, 232, .16);
+}
+
+* {
+    box-sizing: border-box;
+}
+html{
+    overscroll-behavior-y: none;
+    overscroll-behavior-x: none;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px;
+    color: var(--ivory);
+    font-family: "DM Sans", sans-serif;
+    background:
+        radial-gradient(ellipse at 85% 4%, rgba(32, 132, 117, .25), transparent 34%),
+        radial-gradient(ellipse at 5% 88%, rgba(22, 92, 111, .22), transparent 35%),
+        linear-gradient(135deg, #061521 0%, #092130 48%, #071925 100%);
+    background-attachment: fixed;
+}
+
+.map-topbar,
+.map-info,
+.map-legend {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .085),
+        rgba(255, 255, 255, .025) 55%,
+        rgba(141, 227, 164, .035)
+    );
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 22px 65px rgba(0, 0, 0, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+.map-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding: 22px 26px;
+    border-radius: 20px;
+}
+
+.map-topbar h1,
+.map-info h2 {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+}
+
+.map-topbar h1 {
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.map-topbar p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(141, 227, 164, .28);
+    border-radius: 12px;
+    color: var(--mint);
+    background: rgba(141, 227, 164, .06);
+    text-decoration: none;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.back-btn:hover {
+    color: #06202a;
+    background: var(--mint);
+    transform: translateY(-2px);
+}
+
+.map-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 0 10px;
+}
+
+.map-info {
+    margin-bottom: 18px;
+    padding: 22px;
+    border-radius: 22px;
+}
+
+.map-info strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ivory);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.map-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: 16px 20px;
+    border-radius: 17px;
+}
+
+.map-legend span {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#adminLiveMap {
+    width: 100%;
+    height: 68vh;
+    min-height: 430px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: #061521;
+    box-shadow:
+        0 22px 65px rgba(0, 0, 0, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+@media (max-width: 850px) {
+    body {
+        padding: 15px;
+    }
+
+    .map-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .map-content {
+        padding-bottom: 10px;
+    }
+
+    #adminLiveMap {
+        height: 65vh;
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 520px) {
+    .map-legend {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .map-info {
+        padding: 17px;
+    }
+}
+
+.eyebrow {
+    margin-bottom: 6px;
+    color: var(--mint);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+    </style>
+</head>
+
+<body>
+    <header class="map-topbar">
+        <div>
+            <div class="eyebrow">CivicResolve AI / Administration</div>
+            <h1><i class="bi bi-geo-alt-fill"></i> Live Civic Issue Map</h1>
+            <p>Monitor reported civic complaints across their locations.</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </header>
+
+    <main class="map-content">
+        <div class="map-info">
+            <strong><i class="bi bi-info-circle"></i> Issue Monitoring</strong>
+            <p class="mb-0 mt-2">
+                Complaint markers and their details will appear here once the map is connected.
+            </p>
+        </div>
+
+        
+        <div class="map-legend" style="
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px;
+            padding:14px 18px;
+            margin-bottom:18px;
+            background:#0B2434;
+            border:1px solid rgba(134,230,170,0.25);
+            border-radius:12px;
+        ">
+            <span><span style="color:#E53935;">●</span> Submitted</span>
+            <span><span style="color:#8E24AA;">●</span> Under Review</span>
+            <span><span style="color:#FB8C00;">●</span> In Progress</span>
+            <span><span style="color:#00897B;">●</span> Resolved</span>
+        </div>
+
+
+        <div id="adminLiveMap"></div>
+        {{ map_complaint_data|json_script:"map-complaint-data" }}
+    </main>
+    
+{{ map_complaint_data|json_script:"map-complaint-data" }}
+
+<script>
+    let adminMap;
+
+    async function initMap() {
+        const complaints = JSON.parse(
+            document.getElementById("map-complaint-data").textContent
+        );
+
+        const { Map, InfoWindow } =
+            await google.maps.importLibrary("maps");
+
+        
+        const emeraldMapStyle = [
+            {
+                elementType: "geometry",
+                stylers: [{ color: "#0B1718" }]
+            },
+            {
+                elementType: "labels.text.fill",
+                stylers: [{ color: "#8BA9A0" }]
+            },
+            {
+                elementType: "labels.text.stroke",
+                stylers: [{ color: "#0B1718" }]
+            },
+            {
+                featureType: "administrative",
+                elementType: "geometry.stroke",
+                stylers: [{ color: "#29483F" }]
+            },
+            {
+                featureType: "road",
+                elementType: "geometry",
+                stylers: [{ color: "#243A35" }]
+            },
+            {
+                featureType: "road",
+                elementType: "geometry.stroke",
+                stylers: [{ color: "#102722" }]
+            },
+            {
+                featureType: "road.highway",
+                elementType: "geometry",
+                stylers: [{ color: "#176B50" }]
+            },
+            {
+                featureType: "road.highway",
+                elementType: "geometry.stroke",
+                stylers: [{ color: "#0B3D2E" }]
+            },
+            {
+                featureType: "water",
+                elementType: "geometry",
+                stylers: [{ color: "#061F24" }]
+            },
+            {
+                featureType: "poi",
+                elementType: "geometry",
+                stylers: [{ color: "#122A23" }]
+            },
+            {
+                featureType: "poi.park",
+                elementType: "geometry",
+                stylers: [{ color: "#103A29" }]
+            },
+            {
+                featureType: "transit",
+                elementType: "geometry",
+                stylers: [{ color: "#18372F" }]
+            }
+        ];
+
+        adminMap = new Map(
+            document.getElementById("adminLiveMap"),
+            {
+                center: { lat: 12.9716, lng: 77.5946 },
+                zoom: 12,
+                styles: emeraldMapStyle,
+                mapTypeControl: false,
+                streetViewControl: false,
+                fullscreenControl: true,
+                backgroundColor: "#071412"
+            }
+        );
+
+
+        const infoWindow = new InfoWindow();
+        const complaintMarkers = [];
+
+        const statusColors = {
+            "Submitted": "#FF4569",
+            "Under Review": "#B388FF",
+            "In Progress": "#FFB74D",
+            "Resolved": "#00F5A0",
+        };
+
+        complaints.forEach((complaint) => {
+            const lat = Number(complaint.latitude);
+            const lng = Number(complaint.longitude);
+
+            if (
+                !Number.isFinite(lat) ||
+                !Number.isFinite(lng) ||
+                lat < -90 || lat > 90 ||
+                lng < -180 || lng > 180
+            ) {
+                return;
+            }
+
+            
+            const marker = new google.maps.Marker({
+                position: { lat, lng },
+                title: `${complaint.category} - ${complaint.status}`,
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    fillColor: statusColors[complaint.status] || "#00F5A0",
+                    fillOpacity: 1,
+                    strokeColor: "#FFFFFF",
+                    strokeWeight: 2,
+                    scale: 9,
+                },
+                zIndex: 1000,
+            });
+
+            complaintMarkers.push(marker);
+
+
+            const details = document.createElement("div");
+            details.style.cssText =
+                "color:#14232d;min-width:190px;max-width:280px;padding:4px;";
+
+            const title = document.createElement("h3");
+            title.textContent = complaint.category || "Civic issue";
+            title.style.margin = "0 0 8px";
+
+            const acknowledgement = document.createElement("p");
+            acknowledgement.textContent =
+                "Complaint ID: " + (complaint.acknowledgement_id || complaint.id);
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + complaint.status;
+
+            const department = document.createElement("p");
+            department.textContent = "Department: " + complaint.department;
+
+            const description = document.createElement("p");
+            description.textContent = complaint.description || "No description";
+            description.style.overflowWrap = "anywhere";
+
+            details.append(title, acknowledgement, status, department, description);
+
+            marker.addListener("click", () => {
+                infoWindow.setContent(details);
+                infoWindow.open({
+                    map: adminMap,
+                    anchor: marker,
+                });
+            });
+        });
+
+        new markerClusterer.MarkerClusterer({
+            map: adminMap,
+            markers: complaintMarkers,
+        });
+    }
+</script>
+
+<script src="{% static 'core/config.js' %}"></script>
+<script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+
+<script>
+    const googleMapsScript = document.createElement("script");
+
+    googleMapsScript.src =
+        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&loading=async&callback=initMap`;
+
+    googleMapsScript.async = true;
+    googleMapsScript.defer = true;
+
+    document.head.appendChild(googleMapsScript);
+</script>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -24,6 +25,14 @@ class Complaint(models.Model):
     longitude = models.FloatField()
 
     category = models.CharField(max_length=100)
+
+    department = models.ForeignKey(
+    "Department",
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="complaints",
+)
 
     status = models.CharField(
     max_length=50,
@@ -77,6 +86,12 @@ class PhoneOTP(models.Model):
         max_length=150
     )
 
+    username = models.CharField(
+    max_length=30,
+    null=True,
+    blank=True
+    )
+
     password_hash = models.CharField(
         max_length=128
     )
@@ -97,3 +112,56 @@ class PhoneOTP(models.Model):
 
     def __str__(self):
         return self.phone_number
+
+
+class Feedback(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+    name = models.CharField(max_length=100)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} - Feedback"
+
+
+class Department(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    description = models.TextField(blank=True)
+
+    # Categories this department is responsible for
+    categories = models.JSONField(default=list, blank=True)
+
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+class Notification(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="notifications",
+    )
+    complaint = models.ForeignKey(
+        "core.Complaint",
+        on_delete=models.CASCADE,
+        related_name="notifications",
+    )
+    title = models.CharField(max_length=150)
+    message = models.TextField()
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.title} - {self.user}"
