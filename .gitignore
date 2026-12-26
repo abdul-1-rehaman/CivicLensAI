@@ -42,3 +42,19 @@ runs/
 
 # Large dataset archives
 ai/dataset_sources/*.zip
+
+# CivicResolve AI training datasets - keep local
+IMAGE_INTELLIGENCE/AI_FINAL/
+IMAGE_INTELLIGENCE/classification_dataset/
+IMAGE_INTELLIGENCE/dataset_sources/
+IMAGE_INTELLIGENCE/rejected_datasets/
+IMAGE_INTELLIGENCE/audit_reports/
+IMAGE_INTELLIGENCE/dataset_structure_audit.csv
+
+# Only include the production 11-class AI model
+IMAGE_INTELLIGENCE/models/*
+!IMAGE_INTELLIGENCE/models/civicresolve_mobilenetv3_11class.keras
+!IMAGE_INTELLIGENCE/models/class_names_11class.json
+
+# Training scripts are not required for deployment
+IMAGE_INTELLIGENCE/scripts/

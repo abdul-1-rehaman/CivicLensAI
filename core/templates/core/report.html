@@ -1137,6 +1137,60 @@
             color: #D6B36A !important;
             font-size: 85%;
         }
+
+
+        /* =========================================
+        AI CATEGORY PREDICTION
+        ========================================= */
+
+        #ai-result {
+            margin-top: 18px;
+            padding: 18px 20px;
+            background: rgba(16, 185, 129, 0.07);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            border-radius: 14px;
+        }
+
+        #ai-status {
+            color: #6ee7b7;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        #ai-result label {
+            display: block;
+            color: #d1fae5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        #ai-category {
+            width: 100%;
+            max-width: 420px;
+            padding: 12px 14px;
+            color: #ecfdf5;
+            background: #102b32;
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        #ai-category:focus {
+            border-color: #34d399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+        }
+
+        #ai-category option {
+            color: #ecfdf5;
+            background: #102b32;
+            padding: 10px;
+        }
+
     </style>
 
 </head>
@@ -1270,18 +1324,10 @@
             </div>
 
 
-            <form
-                method="POST"
-                enctype="multipart/form-data"
-            >
+            <form id="complaint-form" method="POST" enctype="multipart/form-data">
 
                 {% csrf_token %}
 
-                <input
-                    type="hidden"
-                    name="category"
-                    value="{{ selected_category }}"
-                >
 
 
                 <!-- =================================================
@@ -1334,6 +1380,30 @@
                             accept="image/*"
                             required
                         >
+
+                    </div>
+
+                    <div id="ai-result" style="display:none; margin-top:15px;">
+
+                        <div id="ai-status"></div>
+
+                        <label for="ai-category">
+                            AI Suggested Complaint Category
+                        </label>
+
+                        <select name="category" id="ai-category" class="form-control">
+                            <option value="">Select category</option>
+                            <option value="Broken_Streetlights">Broken Streetlights</option>
+                            <option value="Damaged_Footpaths">Damaged Footpaths</option>
+                            <option value="Damaged_Roads">Damaged Roads</option>
+                            <option value="Damaged_Traffic_Signals">Damaged Traffic Signals</option>
+                            <option value="Drainage_Waterlogging">Drainage & Waterlogging</option>
+                            <option value="Fallen_Trees">Fallen Trees</option>
+                            <option value="Garbage">Garbage</option>
+                            <option value="Open_Manholes">Open Manholes</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Water_Leakage">Water Leakage</option>
+                        </select>
 
                     </div>
 
@@ -2118,35 +2188,105 @@
 
 
 
-        /* =========================================================
-           IMAGE FILE NAME
-           ========================================================= */
 
-        document
-            .getElementById("image")
-            .addEventListener(
-                "change",
-                function () {
+            /* =========================================================
+            IMAGE FILE NAME + AI CATEGORY DETECTION
+            ========================================================= */
 
-                    const fileName =
-                        document.getElementById(
-                            "cl-file-name"
-                        );
+            document.getElementById("image").addEventListener("change", async function () {
+
+                const fileName = document.getElementById("cl-file-name");
+                const aiResult = document.getElementById("ai-result");
+                const aiStatus = document.getElementById("ai-status");
+                const aiCategory = document.getElementById("ai-category");
+                const submitButton = document.querySelector(
+                    'button[type="submit"]'
+                );
+
+                if (!this.files.length) {
+                    fileName.textContent = "";
+                    aiResult.style.display = "none";
+                    aiCategory.value = "";
+                    return;
+                }
+
+                const imageFile = this.files[0];
+
+                fileName.textContent = "Selected: " + imageFile.name;
+
+                // Show AI processing status
+                aiResult.style.display = "block";
+                aiStatus.textContent = "Analyzing image... Please wait.";
+                aiCategory.value = "";
+
+                const formData = new FormData();
+                formData.append("image", imageFile);
+
+                try {
+                    const response = await fetch("/predict-category/", {
+                        method: "POST",
+                        body: formData,
+                        headers: {
+                            "X-CSRFToken": document.querySelector(
+                                "[name=csrfmiddlewaretoken]"
+                            ).value
+                        }
+                    });
 
 
-                    if (this.files.length) {
+                    const data = await response.json();
 
-                        fileName.textContent =
-                            "Selected: " +
-                            this.files[0].name;
+                    // Handle rejected or unrelated images
+                    if (data.rejected) {
+                        aiStatus.textContent =
+                            "❌ Image rejected: " + data.error;
 
-                    } else {
-
+                        aiCategory.value = "";
+                        this.value = "";
                         fileName.textContent = "";
+
+                        return;
                     }
 
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.error || "AI prediction failed.");
+                    }
+
+
+                    // Display predicted category
+                    aiCategory.value = data.category;
+
+                    aiStatus.textContent =
+                        "AI detected: " + data.category.replaceAll("_", " ") +
+                        " | Confidence: " + Number(data.confidence).toFixed(2) + "%";
+
+                } catch (error) {
+
+                    console.error("AI Detection Error:", error);
+
+                    aiStatus.textContent =
+                        "AI detection failed. Please try again or select another image.";
+
                 }
-            );
+
+            });
+            document.getElementById("complaint-form")
+            .addEventListener("submit", function(event) {
+
+                const imageInput = document.getElementById("image");
+                const aiCategory = document.getElementById("ai-category");
+
+                if (!imageInput.files.length || !aiCategory.value) {
+                    event.preventDefault();
+
+                    alert(
+                        "Please upload a valid civic issue image and wait for AI verification."
+                    );
+
+                    return;
+                }
+
+            });
 
     </script>
 

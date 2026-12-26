@@ -40,6 +40,8 @@ from django.contrib import messages
 
 from django.shortcuts import get_object_or_404
 
+from django.views.decorators.http import require_POST
+
 
 
 
@@ -70,75 +72,147 @@ def home(request):
 
 @login_required(login_url="login")
 
+
+@login_required(login_url="login")
 def report_issue(request):
-
-
 
     category = request.GET.get("category", "")
 
-
-
     if request.method == "POST":
 
-
-
-         # get form data
-
-
-
         image = request.FILES.get("image")
-
         description = request.POST.get("description", "").strip()
 
-
-
-        if not description:
-
+        # Check image
+        if not image:
             return render(
-
                 request,
-
                 "core/report.html",
-
-                {
-
-                    "error": "Please provide a description of the issue."
-
-                }
-
+                {"error": "Please upload an issue image."}
             )
 
-        latitude = request.POST.get("latitude")
+        # Check description
+        if not description:
+            return render(
+                request,
+                "core/report.html",
+                {"error": "Please provide a description of the issue."}
+            )
 
+        # Check location
+        latitude = request.POST.get("latitude")
         longitude = request.POST.get("longitude")
 
-
-
-        # location check
-
         if not latitude or not longitude:
-
             return render(
-
                 request,
-
                 "core/report.html",
-
-                {"error": "Please select your location before submitting the complaint."}
-
+                {
+                    "error": "Please select your location before submitting the complaint."
+                }
             )
 
+        # =====================================
+        # VERIFY IMAGE USING AI BEFORE SAVING
+        # =====================================
 
+        try:
+            image_bytes = image.read()
+            image.seek(0)
 
-        
-        # Get complaint category
+            ai_response = requests.post(
+                "http://127.0.0.1:5001/predict",
+                files={
+                    "image": (
+                        image.name,
+                        image_bytes,
+                        image.content_type
+                    )
+                },
+                timeout=60
+            )
+
+            ai_response.raise_for_status()
+            ai_result = ai_response.json()
+
+            # Block non-civic images
+            if ai_result.get("rejected") is True:
+                return render(
+                    request,
+                    "core/report.html",
+                    {
+                        "error": (
+                            "Complaint rejected: The uploaded image "
+                            "does not appear to show a civic issue. "
+                            "Please upload a relevant image."
+                        ),
+                        "selected_category": ""
+                    }
+                )
+
+            # Only accept a successful civic prediction
+            if ai_result.get("success") is not True:
+                return render(
+                    request,
+                    "core/report.html",
+                    {
+                        "error": (
+                            "Unable to verify the image. "
+                            "Please upload another image and try again."
+                        ),
+                        "selected_category": ""
+                    }
+                )
+
+        except (requests.RequestException, ValueError):
+            return render(
+                request,
+                "core/report.html",
+                {
+                    "error": (
+                        "AI verification is currently unavailable. "
+                        "Your complaint has not been submitted. "
+                        "Please try again."
+                    )
+                }
+            )
+
+        # =====================================
+        # GET USER-SELECTED CATEGORY
+        # =====================================
+
         complaint_category = request.POST.get(
-            "category", "Unclassified"
+            "category", ""
         ).strip()
 
-        # Find the matching active department
+        if not complaint_category or complaint_category == "Not_Civic_Issue":
+            return render(
+                request,
+                "core/report.html",
+                {
+                    "error": "Please select a valid civic issue category.",
+                    "selected_category": ""
+                }
+            )
+
+        # =====================================
+        # DEPARTMENT ASSIGNMENT
+        # =====================================
+
+        def normalize_category(value):
+            return " ".join(
+                str(value)
+                .casefold()
+                .replace("_", " ")
+                .replace("&", " and ")
+                .split()
+            )
+
+        normalized_category = normalize_category(
+            complaint_category
+        )
+
         assigned_department = None
-        normalized_category = complaint_category.casefold()
 
         active_departments = Department.objects.filter(
             is_active=True
@@ -148,18 +222,20 @@ def report_issue(request):
             department_categories = department.categories or []
 
             if any(
-                str(item).strip().casefold() == normalized_category
+                normalize_category(item) == normalized_category
                 for item in department_categories
             ):
                 assigned_department = department
                 break
 
-        # Generate acknowledgement ID
+        # =====================================
+        # CREATE COMPLAINT ONLY AFTER AI CHECK
+        # =====================================
+
         acknowledgement_id = (
             f"CL-2026-{Complaint.objects.count() + 1:06d}"
         )
 
-        # Create complaint with automatic department assignment
         complaint = Complaint.objects.create(
             user=request.user,
             image=image,
@@ -172,39 +248,52 @@ def report_issue(request):
             acknowledgement_id=acknowledgement_id
         )
 
-
-
-
-        # show acknowledgement
-
         return render(
-
             request,
-
             "core/acknowledgement.html",
-
             {"complaint": complaint}
-
         )
 
-
-
-    # GET request → show report page
-
     return render(
-
         request,
-
         "core/report.html",
-
-        {
-
-            "selected_category": category
-
-        }
-
+        {"selected_category": category}
     )
 
+
+@login_required(login_url="login")
+@require_POST
+def predict_complaint_category(request):
+
+    image = request.FILES.get("image")
+
+    if not image:
+        return JsonResponse({
+            "success": False,
+            "error": "Please upload an image."
+        }, status=400)
+
+    try:
+        response = requests.post(
+            "http://127.0.0.1:5001/predict",
+            files={
+                "image": (
+                    image.name,
+                    image.file,
+                    image.content_type
+                )
+            },
+            timeout=60
+        )
+
+        response.raise_for_status()
+        return JsonResponse(response.json())
+
+    except requests.RequestException as error:
+        return JsonResponse({
+            "success": False,
+            "error": "AI service is unavailable. Please try again."
+        }, status=503)
 
 
 def track_complaint(request):

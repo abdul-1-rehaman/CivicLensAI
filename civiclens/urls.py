@@ -50,6 +50,7 @@ from core.views import (
     admin_citizen_complaints,
     admin_live_map,
     citizen_notifications,
+    predict_complaint_category
     
 
 )
@@ -152,6 +153,11 @@ urlpatterns = [
     "my-notifications/",
     citizen_notifications,
     name="citizen_notifications",
+    ),
+    path(
+    'predict-category/',
+    predict_complaint_category,
+    name='predict_complaint_category'
     ),
     
 
